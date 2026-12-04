@@ -2,16 +2,16 @@ import React from 'react';
 
 export default function AnalyticsCard() {
   return (
-    <div className="relative w-[184px] p-3.5 glass-panel rounded-2xl animate-float-1 select-none pointer-events-auto">
+    <div className="relative w-[122px] sm:w-[172px] md:w-[184px] p-2 sm:p-3.5 glass-panel rounded-xl sm:rounded-2xl animate-float-1 select-none pointer-events-auto">
       {/* Title */}
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="text-[11px] font-normal tracking-wide text-white/90">
+      <div className="flex items-center justify-between mb-1 sm:mb-2">
+        <h3 className="text-[8.5px] sm:text-[11px] font-normal tracking-wide text-white/90">
           Analyze lead behavior
         </h3>
       </div>
 
       {/* Chart container */}
-      <div className="relative w-full h-[88px] flex items-center justify-center overflow-visible">
+      <div className="relative w-full h-[52px] sm:h-[88px] flex items-center justify-center overflow-visible">
         
         {/* Subtle background horizontal grid lines */}
         <div className="absolute inset-0 flex flex-col justify-between py-1.5 opacity-20 pointer-events-none">
@@ -74,7 +74,7 @@ export default function AnalyticsCard() {
         </svg>
 
         {/* Floating White Pill (+4.8%) positioned right above indicator */}
-        <div className="absolute top-[3px] left-[52px] bg-white text-[#180808] text-[9.5px] font-bold px-2 py-0.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.5)] flex items-center gap-0.5 transition-transform hover:scale-105">
+        <div className="absolute top-0 sm:top-[3px] left-[31px] sm:left-[52px] bg-white text-[#180808] text-[7.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.5)] flex items-center gap-0.5 transition-transform hover:scale-105">
           <span>+4.8%</span>
         </div>
       </div>

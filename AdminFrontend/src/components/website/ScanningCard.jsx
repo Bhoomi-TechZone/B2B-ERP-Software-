@@ -2,16 +2,16 @@ import React from 'react';
 
 export default function ScanningCard() {
   return (
-    <div className="relative w-[184px] p-3 glass-panel rounded-2xl animate-float-2 select-none pointer-events-auto">
+    <div className="relative w-[122px] sm:w-[172px] md:w-[184px] p-2 sm:p-3 glass-panel rounded-xl sm:rounded-2xl animate-float-2 select-none pointer-events-auto">
       {/* Title */}
-      <div className="mb-2.5">
-        <h3 className="text-[11px] font-normal tracking-wide text-white/90">
-          AI-powered lead scanning
+      <div className="mb-1 sm:mb-2.5">
+        <h3 className="text-[8px] sm:text-[11px] font-normal tracking-wide text-white/90 leading-tight">
+          Automated lead scanning
         </h3>
       </div>
 
       {/* Portrait with HUD corner brackets and scanning line */}
-      <div className="relative w-full aspect-[4/4.3] rounded-xl overflow-hidden bg-[#1f0b09] border border-white/10 group">
+      <div className="relative w-full aspect-[4/3.4] sm:aspect-[4/4.3] rounded-lg sm:rounded-xl overflow-hidden bg-[#1f0b09] border border-white/10 group">
         
         {/* Professional Human Portrait */}
         <img
@@ -34,14 +34,14 @@ export default function ScanningCard() {
       </div>
 
       {/* Orange circular play button positioned centered below the card */}
-      <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2">
+      <div className="absolute -bottom-2.5 sm:-bottom-3.5 left-1/2 -translate-x-1/2">
         <button
           type="button"
           aria-label="Play scanning demo"
-          className="w-7 h-7 rounded-full bg-[#FF6B00] hover:bg-[#FF801E] active:scale-90 text-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,107,0,0.5)] border border-white/20 transition-all duration-200"
+          className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FF6B00] hover:bg-[#FF801E] active:scale-90 text-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,107,0,0.5)] border border-white/20 transition-all duration-200"
         >
           <svg
-            className="w-3 h-3 fill-current ml-0.5"
+            className="w-2 h-2 sm:w-3 sm:h-3 fill-current ml-0.5"
             viewBox="0 0 24 24"
           >
             <polygon points="5 3 19 12 5 21 5 3" />

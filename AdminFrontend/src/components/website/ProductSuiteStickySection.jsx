@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
+import { buildRegisterUrl } from '../../utils/authSession';
 
 gsap.registerPlugin(ScrollTrigger);
 import {
@@ -132,8 +134,8 @@ const PRODUCT_CARDS = [
     category: 'DATA & INSIGHTS',
     title: 'Predictive Revenue & Executive Analytics',
     description:
-      'Surface real-time operational bottlenecks, forecast quarterly deal closures, and track workforce productivity with customizable AI-powered executive dashboards.',
-    badge: 'AI Forecast Active',
+      'Surface real-time operational bottlenecks, forecast quarterly deal closures, and track workforce productivity with customizable automated executive dashboards.',
+    badge: 'Auto Forecast Active',
     icon: BarChart3,
     accent: {
       text: 'text-cyan-400',
@@ -163,10 +165,19 @@ const PRODUCT_CARDS = [
   },
 ];
 
-export default function ProductSuiteStickySection() {
+export default function ProductSuiteStickySection({ onOpenRegister }) {
+  const navigate = useNavigate();
   const sectionRef = useRef(null);
   const leftColRef = useRef(null);
   const rightColRef = useRef(null);
+
+  const handleGoToRegister = () => {
+    if (onOpenRegister) {
+      onOpenRegister('pro-plan');
+    } else {
+      navigate(buildRegisterUrl({ ref: 'product_suite', plan: 'pro-plan', mode: 'new-company' }));
+    }
+  };
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -192,6 +203,7 @@ export default function ProductSuiteStickySection() {
 
   return (
     <section
+      id="product-suite"
       ref={sectionRef}
       className={`relative w-full pt-12 sm:pt-16 pb-24 sm:pb-32 px-5 sm:px-10 lg:px-16 select-none transition-colors duration-300 ${
         isLight ? 'text-gray-900' : 'text-white'
@@ -261,18 +273,20 @@ export default function ProductSuiteStickySection() {
             </p>
 
             {/* Dual CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
               <button
                 type="button"
-                className="group relative inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] active:scale-95 text-[#0A0505] font-semibold text-sm tracking-[0.06em] shadow-[0_4px_26px_rgba(255,107,0,0.55)] hover:shadow-[0_4px_36px_rgba(255,107,0,0.8)] transition-all duration-300"
+                onClick={handleGoToRegister}
+                className="group relative inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] active:scale-95 text-[#0A0505] font-semibold text-xs sm:text-sm tracking-[0.06em] shadow-[0_4px_26px_rgba(255,107,0,0.55)] hover:shadow-[0_4px_36px_rgba(255,107,0,0.8)] transition-all duration-300 cursor-pointer"
               >
                 <span>START FREE TRIAL</span>
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1.5 sm:ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <button
                 type="button"
-                className={`inline-flex items-center justify-center px-7 py-3.5 rounded-full border active:scale-95 text-sm font-medium tracking-wide transition-all duration-200 ${
+                onClick={handleGoToRegister}
+                className={`inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full border active:scale-95 text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer ${
                   isLight
                     ? 'border-gray-300 bg-white/70 hover:bg-white text-gray-900 shadow-sm'
                     : 'border-white/20 hover:border-white/40 bg-white/[0.04] hover:bg-white/[0.08] text-white'
@@ -327,7 +341,7 @@ export default function ProductSuiteStickySection() {
                       delay: (idx % 2) * 0.1,
                     }}
                     whileHover={{ y: -4, transition: { duration: 0.25 } }}
-                    className={`group relative backdrop-blur-md rounded-2xl p-6 sm:p-7 min-h-[280px] border transition-all duration-300 flex flex-col justify-between ${
+                    className={`group relative backdrop-blur-md rounded-2xl p-4 sm:p-7 min-h-[220px] sm:min-h-[280px] border transition-all duration-300 flex flex-col justify-between ${
                       isLight
                         ? 'bg-white/90 hover:bg-white border-gray-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.1)]'
                         : 'bg-white/[0.035] hover:bg-white/[0.06] border-white/10 hover:border-white/25 shadow-lg'

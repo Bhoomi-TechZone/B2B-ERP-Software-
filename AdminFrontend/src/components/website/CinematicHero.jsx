@@ -228,7 +228,7 @@ export default function CinematicHero({ onOpenRegister }) {
         {/* Layer 1: Hero Scene */}
         <section
           ref={heroLayerRef}
-          className="absolute inset-0 w-full h-full flex flex-col justify-between items-center pt-[68px] pb-6 sm:pb-8 md:pb-10 will-change-transform bg-[#0c0404] z-20"
+          className="absolute inset-0 w-full h-full flex flex-col justify-between items-center pt-[60px] sm:pt-[68px] pb-5 sm:pb-8 md:pb-10 will-change-transform bg-[#0c0404] z-20"
         >
           {/* Zoomable Background Layer */}
           <div
@@ -272,19 +272,19 @@ export default function CinematicHero({ onOpenRegister }) {
           {/* Upper-Middle Area: Main Heading */}
           <div
             ref={headingRef}
-            className="relative z-20 w-full max-w-[1240px] mx-auto px-6 pt-2 sm:pt-4 md:pt-5 flex flex-col items-center text-center will-change-transform"
+            className="relative z-20 w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 sm:pt-4 md:pt-5 flex flex-col items-center text-center will-change-transform"
           >
-            <h1 className="text-3xl sm:text-5xl md:text-[58px] lg:text-[64px] font-[200] text-white tracking-[-0.025em] leading-[1.08] max-w-[820px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+            <h1 className="text-[26px] sm:text-5xl md:text-[58px] lg:text-[64px] font-[200] text-white tracking-[-0.025em] leading-[1.08] max-w-[820px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
               CRM That Detects<br />
               Your Leads
             </h1>
           </div>
 
           {/* Mid Area: Floating Cards & Interactive HUD Elements */}
-          <div className="relative z-20 w-full max-w-[1200px] mx-auto px-4 sm:px-10 flex-1 flex items-center justify-between pointer-events-none my-1">
+          <div className="relative z-20 w-full max-w-[1200px] mx-auto px-3 sm:px-10 flex-1 flex items-center justify-between pointer-events-none my-1">
             
             {/* Left Floating Card */}
-            <div ref={leftCardRef} className="relative flex items-center pointer-events-auto will-change-transform scale-[0.78] sm:scale-95 md:scale-100 origin-left">
+            <div ref={leftCardRef} className="relative flex items-center pointer-events-auto will-change-transform">
               <AnalyticsCard />
 
               {/* Curved connecting line to Hot Indicator */}
@@ -308,7 +308,7 @@ export default function CinematicHero({ onOpenRegister }) {
             </div>
 
             {/* Right Floating Card */}
-            <div ref={rightCardRef} className="relative flex items-center flex-row-reverse pointer-events-auto will-change-transform scale-[0.78] sm:scale-95 md:scale-100 origin-right">
+            <div ref={rightCardRef} className="relative flex items-center flex-row-reverse pointer-events-auto will-change-transform">
               <ScanningCard />
 
               {/* Curved connecting line to Cold Indicator */}
@@ -337,7 +337,7 @@ export default function CinematicHero({ onOpenRegister }) {
             <button
               type="button"
               onClick={() => onOpenRegister ? onOpenRegister('starter') : null}
-              className="group relative inline-flex items-center justify-center w-[135px] h-[44px] rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] active:scale-95 text-[#0A0505] font-semibold text-[13px] tracking-[0.08em] shadow-[0_4px_24px_rgba(255,107,0,0.5)] hover:shadow-[0_4px_34px_rgba(255,107,0,0.75)] transition-all duration-300"
+              className="group relative inline-flex items-center justify-center w-[114px] h-[36px] sm:w-[135px] sm:h-[44px] rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] active:scale-95 text-[#0A0505] font-semibold text-[11px] sm:text-[13px] tracking-[0.08em] shadow-[0_4px_24px_rgba(255,107,0,0.5)] hover:shadow-[0_4px_34px_rgba(255,107,0,0.75)] transition-all duration-300"
             >
               <span>START NOW</span>
               <div className="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />

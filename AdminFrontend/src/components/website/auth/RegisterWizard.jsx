@@ -472,11 +472,11 @@ export default function RegisterWizard({
 
   // Glass card styles
   const glassCardClasses = isLight
-    ? "bg-white/90 backdrop-blur-2xl border border-gray-200/90 shadow-[0_24px_50px_rgba(0,0,0,0.06)] text-gray-900"
-    : "bg-[#120504]/85 backdrop-blur-2xl border border-[#FF7900]/35 shadow-[0_0_60px_rgba(255,121,0,0.16),0_25px_50px_rgba(0,0,0,0.85)] text-white";
+    ? "bg-white/60 backdrop-blur-md border border-gray-200/80 shadow-[0_24px_50px_rgba(0,0,0,0.06)] text-gray-900"
+    : "bg-[#120504]/45 backdrop-blur-md border border-[#FF7900]/35 shadow-[0_0_60px_rgba(255,121,0,0.16),0_25px_50px_rgba(0,0,0,0.65)] text-white";
 
   const inputClasses = (hasError) => `
-    w-full py-2.5 px-3.5 rounded-[10px] text-sm transition-all duration-200 outline-none
+    w-full py-2 sm:py-2.5 pl-10 pr-3 sm:pr-3.5 rounded-[10px] text-xs sm:text-sm transition-all duration-200 outline-none
     ${isLight
       ? `bg-gray-50/80 border ${hasError ? "border-rose-500" : "border-gray-200 hover:border-gray-300 focus:border-[#FF6B00]"} text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-[#FF6B00]/15`
       : `bg-white/[0.04] border ${hasError ? "border-rose-500" : "border-white/10 hover:border-white/20 focus:border-[#FF7900]"} text-white placeholder:text-gray-500 focus:bg-white/[0.08] focus:ring-2 focus:ring-[#FF7900]/25`
@@ -485,15 +485,15 @@ export default function RegisterWizard({
 
   return (
     <div
-      className={`w-full max-w-[620px] sm:max-w-[660px] lg:min-h-[calc(100vh-155px)] flex flex-col justify-center rounded-3xl p-6 sm:p-8 md:px-9 md:py-7 transition-all ${glassCardClasses}`}
+      className={`w-full max-w-[620px] sm:max-w-[660px] lg:min-h-[calc(100vh-155px)] flex flex-col justify-center rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:px-9 md:py-7 transition-all ${glassCardClasses}`}
     >
       <div className="w-full">
         {/* ========================================================= */}
         {/* 2-STEP STEPPER HEADER                                     */}
         {/* ========================================================= */}
         {currentStep < 3 && (
-          <div className="mb-4 select-none">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-3 sm:mb-4 select-none">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">
               <span
                 className={
                   currentStep === 1
@@ -505,7 +505,7 @@ export default function RegisterWizard({
               >
                 1. PERSONAL CREDENTIALS
               </span>
-              <div className="flex-1 mx-3 border-b border-dashed border-white/20" />
+              <div className="flex-1 mx-2 sm:mx-3 border-b border-dashed border-white/20" />
               <span
                 className={
                   currentStep === 2
@@ -655,7 +655,7 @@ export default function RegisterWizard({
                   >
                     Business Phone Number *
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     {/* Searchable Country Code Combobox */}
                     <div ref={countryDropdownRef} className="relative shrink-0">
                       <button
@@ -664,20 +664,20 @@ export default function RegisterWizard({
                           setIsCountryDropdownOpen((prev) => !prev);
                           setCountrySearchQuery("");
                         }}
-                        className={`h-[42px] py-2 px-3 rounded-[10px] text-xs sm:text-sm font-medium outline-none transition-all flex items-center gap-2 cursor-pointer border ${isCountryDropdownOpen
+                        className={`h-[36px] sm:h-[42px] py-1.5 sm:py-2 px-2 sm:px-3 rounded-[10px] text-xs sm:text-sm font-medium outline-none transition-all flex items-center gap-1 sm:gap-2 cursor-pointer border ${isCountryDropdownOpen
                           ? "border-[#FF6B00] ring-2 ring-[#FF6B00]/20"
                           : isLight
                             ? "bg-gray-100/80 border-gray-200 hover:border-gray-300 text-gray-900"
                             : "bg-white/[0.04] border-white/10 hover:border-white/20 text-white"
                           }`}
                       >
-                        <span className="text-base leading-none">{selectedCountry.flag}</span>
+                        <span className="text-sm sm:text-base leading-none">{selectedCountry.flag}</span>
                         <span className="font-semibold tracking-tight">{selectedCountry.code}</span>
                         <span className="hidden sm:inline text-xs opacity-75 max-w-[85px] truncate">
                           ({selectedCountry.country})
                         </span>
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 text-gray-400 ${isCountryDropdownOpen ? "rotate-180 text-[#FF6B00]" : ""
+                          className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 text-gray-400 ${isCountryDropdownOpen ? "rotate-180 text-[#FF6B00]" : ""
                             }`}
                         />
                       </button>
@@ -690,7 +690,7 @@ export default function RegisterWizard({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 4, scale: 0.98 }}
                             transition={{ duration: 0.15 }}
-                            className={`absolute left-0 top-full mt-1.5 w-72 sm:w-80 rounded-2xl p-2.5 z-50 shadow-2xl backdrop-blur-2xl border ${isLight
+                            className={`absolute left-0 top-full mt-1.5 w-[calc(100vw-3rem)] max-w-[290px] sm:max-w-none sm:w-80 rounded-2xl p-2.5 z-50 shadow-2xl backdrop-blur-2xl border ${isLight
                               ? "bg-white/95 border-gray-200 text-gray-900 shadow-[0_16px_36px_rgba(0,0,0,0.14)]"
                               : "bg-[#180A0A]/95 border-white/15 text-white shadow-[0_20px_45px_rgba(0,0,0,0.7)]"
                               }`}
@@ -767,9 +767,9 @@ export default function RegisterWizard({
                     </div>
 
                     {/* Phone Input */}
-                    <div className="relative flex-1">
+                    <div className="relative flex-1 min-w-0">
                       <Phone
-                        className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-gray-400" : "text-gray-500"}`}
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-gray-400" : "text-gray-500"}`}
                       />
                       <input
                         type="tel"
@@ -783,7 +783,7 @@ export default function RegisterWizard({
                             setStep1Errors({ ...step1Errors, phoneNumber: null });
                         }}
                         placeholder={selectedCountry.placeholder}
-                        className={`${inputClasses(Boolean(step1Errors.phoneNumber))} pl-10`}
+                        className={`${inputClasses(Boolean(step1Errors.phoneNumber))} pl-8 sm:pl-10`}
                       />
                     </div>
                   </div>
@@ -946,7 +946,7 @@ export default function RegisterWizard({
                 <button
                   type="submit"
                   disabled={isSubmittingStep1}
-                  className="w-full py-3 px-4 rounded-xl font-semibold text-sm tracking-wide bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_4px_20px_rgba(255,107,0,0.35)] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                  className="w-full py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-semibold text-xs sm:text-sm tracking-wide bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_4px_20px_rgba(255,107,0,0.35)] transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer whitespace-nowrap"
                 >
                   {isSubmittingStep1 ? (
                     <>

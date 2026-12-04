@@ -36,7 +36,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className={`min-h-screen ${isLight ? 'bg-[#FBF9F7] text-gray-900' : 'bg-[#0c0404] text-white'} flex flex-col transition-colors duration-300 selection:bg-[#FF6B00] selection:text-black`}>
+    <div className={`min-h-screen overflow-x-hidden ${isLight ? 'bg-[#FBF9F7] text-gray-900' : 'bg-[#0c0404] text-white'} flex flex-col transition-colors duration-300 selection:bg-[#FF6B00] selection:text-black`}>
       {/* Navigation Bar */}
       <Navbar onOpenAuth={handleOpenAuth} />
 
@@ -44,7 +44,7 @@ export default function LandingPage() {
       <main className="flex-1 w-full">
         <CinematicHero onOpenRegister={(plan) => handleOpenAuth('register', plan)} />
         <AIAgentsSection />
-        <ProductSuiteStickySection />
+        <ProductSuiteStickySection onOpenRegister={(plan) => handleOpenAuth('register', plan)} />
         <CustomerReviewScrollSection />
         <PricingSection onOpenRegister={(planId) => handleOpenAuth('register', planId)} />
         <CustomerTrustSection />

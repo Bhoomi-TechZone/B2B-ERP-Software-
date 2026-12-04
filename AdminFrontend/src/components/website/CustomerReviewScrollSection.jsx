@@ -28,9 +28,9 @@ const CARDS_DATA = [
   },
   {
     id: 1,
-    title: 'Autonomous AI Orchestration & Routing',
+    title: 'Automated Workflow Orchestration & Routing',
     category: 'CUSTOMER STORY · OPERATIONS',
-    quote: '"AI agent routing replaced 14 manual qualification steps across our SDR team."',
+    quote: '"Automated CRM routing replaced 14 manual qualification steps across our SDR team."',
     author: 'David Chen',
     role: 'Chief Operating Officer, ScaleStack',
     stat: '4.8 hrs saved/rep/week',
@@ -122,11 +122,11 @@ export default function CustomerReviewScrollSection() {
               <div className="flex items-center gap-2">
                 <Bot className="w-4 h-4 text-[#FF6B00]" />
                 <span className="text-[11px] font-bold tracking-wider text-white uppercase">
-                  Select AI Assistant
+                  Select Automation Rule
                 </span>
               </div>
               <span className="text-[10px] font-semibold text-[#FF6B00] bg-orange-500/15 px-2 py-0.5 rounded-full">
-                Multi-Agent
+                Auto-Flow
               </span>
             </div>
 
@@ -137,7 +137,7 @@ export default function CustomerReviewScrollSection() {
                   <div className="w-3.5 h-3.5 rounded-full bg-[#FF6B00] flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
                   </div>
-                  <span className="font-medium text-[11px]">Autonomous Prospecting SDR</span>
+                  <span className="font-medium text-[11px]">Automated Lead Routing Engine</span>
                 </div>
                 <span className="text-[10px] text-orange-300 font-semibold">Active</span>
               </div>
@@ -145,7 +145,7 @@ export default function CustomerReviewScrollSection() {
               <div className="flex items-center justify-between p-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-gray-400">
                 <div className="flex items-center gap-2">
                   <div className="w-3.5 h-3.5 rounded-full border border-white/20" />
-                  <span className="text-[11px]">BANT Deal Qualifier Bot</span>
+                  <span className="text-[11px]">BANT Auto-Qualification Rule</span>
                 </div>
                 <span className="text-[10px] text-gray-500">Standby</span>
               </div>
@@ -305,7 +305,7 @@ export default function CustomerReviewScrollSection() {
                   duration: 0.20,
                   ease: [0.12, 1, 0.25, 1],
                 }}
-                className={`group relative rounded-3xl overflow-hidden min-h-[380px] lg:min-h-0 border transition-all duration-150 flex flex-col justify-between cursor-pointer ${
+                className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[380px] lg:min-h-0 border transition-all duration-150 flex flex-col justify-between cursor-pointer ${
                   isFocused
                     ? 'border-[#FF6B00]/70 shadow-[0_0_35px_rgba(255,107,0,0.3)]'
                     : 'border-white/10 hover:border-white/30 shadow-lg'
@@ -327,7 +327,7 @@ export default function CustomerReviewScrollSection() {
                 />
 
                 {/* Card Top Header: Category Tag & Impact Metric */}
-                <div className="relative z-10 p-5 sm:p-6 flex items-start justify-between gap-2 overflow-hidden">
+                <div className="relative z-10 p-4 sm:p-6 flex items-start justify-between gap-2 overflow-hidden">
                   <span className={`text-[10px] font-bold tracking-widest uppercase text-white/90 bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-full border border-white/10 whitespace-nowrap transition-all duration-200 truncate ${
                     isShrunk ? 'max-w-full' : 'max-w-[65%]'
                   }`}>
@@ -370,7 +370,7 @@ export default function CustomerReviewScrollSection() {
                 </div>
 
                 {/* Card Bottom Area: Title, Quote & Author */}
-                <div className="relative z-10 p-5 sm:p-7 space-y-3">
+                <div className="relative z-10 p-4 sm:p-7 space-y-2.5 sm:space-y-3">
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
                     {card.title}
                   </h3>
