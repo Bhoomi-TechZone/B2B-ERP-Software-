@@ -315,11 +315,11 @@ export default function SignInForm({
 
   // Glass panel style helpers
   const glassCardClasses = isLight
-    ? "bg-white/90 backdrop-blur-2xl border border-gray-200/90 shadow-[0_24px_50px_rgba(0,0,0,0.06)] text-gray-900"
-    : "bg-[#120504]/80 backdrop-blur-2xl border border-[#FF7900]/30 shadow-[0_0_60px_rgba(255,121,0,0.16),0_25px_50px_rgba(0,0,0,0.85)] text-white";
+    ? "bg-white/60 backdrop-blur-md border border-gray-200/80 shadow-[0_24px_50px_rgba(0,0,0,0.06)] text-gray-900"
+    : "bg-[#120504]/45 backdrop-blur-md border border-[#FF7900]/30 shadow-[0_0_60px_rgba(255,121,0,0.16),0_25px_50px_rgba(0,0,0,0.65)] text-white";
 
   const inputClasses = (hasError) => `
-    w-full pl-10 pr-4 py-2.5 rounded-xl text-sm transition-all duration-200 outline-none
+    w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 outline-none
     ${isLight
       ? `bg-gray-50/80 border ${hasError ? "border-rose-500" : "border-gray-200 hover:border-gray-300 focus:border-[#FF6B00]"} text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-[#FF6B00]/15`
       : `bg-white/[0.04] border ${hasError ? "border-rose-500" : "border-white/10 hover:border-white/20 focus:border-[#FF7900]"} text-white placeholder:text-gray-500 focus:bg-white/[0.08] focus:ring-2 focus:ring-[#FF7900]/25`
@@ -328,7 +328,7 @@ export default function SignInForm({
 
   return (
     <div
-      className={`w-full max-w-[620px] sm:max-w-[660px] min-h-[460px] lg:min-h-[calc(100vh-155px)] flex flex-col justify-start rounded-3xl p-6 sm:p-8 md:px-9 md:pt-10 md:pb-8 transition-all ${glassCardClasses}`}
+      className={`w-full max-w-[620px] sm:max-w-[660px] min-h-0 sm:min-h-[460px] lg:min-h-[calc(100vh-155px)] flex flex-col justify-start rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:px-9 md:pt-10 md:pb-8 transition-all ${glassCardClasses}`}
     >
       <div className="w-full">
         {/* ========================================================= */}
@@ -341,17 +341,17 @@ export default function SignInForm({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 15 }}
             transition={{ duration: 0.25 }}
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6"
           >
             {/* Header */}
-            <div className="space-y-2 text-center pb-2">
+            <div className="space-y-1.5 sm:space-y-2 text-center pb-1 sm:pb-2">
               <h2
-                className={`text-2xl sm:text-[26px] font-bold tracking-tight ${isLight ? "text-gray-950" : "text-white"}`}
+                className={`text-xl sm:text-[26px] font-bold tracking-tight ${isLight ? "text-gray-950" : "text-white"}`}
               >
                 Sign in to your account
               </h2>
               <p
-                className={`text-sm sm:text-[14.5px] ${isLight ? "text-gray-600" : "text-gray-400"}`}
+                className={`text-xs sm:text-[14.5px] ${isLight ? "text-gray-600" : "text-gray-400"}`}
               >
                 Access your Senti enterprise CRM, HRMS, and intelligence hub.
               </p>
@@ -468,7 +468,7 @@ export default function SignInForm({
               </div>
 
               {/* Remember Me & MFA Protection Indicator */}
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <label className="flex items-center gap-2 cursor-pointer select-none">
                   <input
                     type="checkbox"
@@ -477,13 +477,13 @@ export default function SignInForm({
                     className="w-4 h-4 rounded border-gray-300 text-[#FF6B00] focus:ring-[#FF6B00] accent-[#FF6B00] cursor-pointer"
                   />
                   <span
-                    className={`text-xs ${isLight ? "text-gray-700" : "text-gray-300"}`}
+                    className={`text-[11px] sm:text-xs ${isLight ? "text-gray-700" : "text-gray-300"}`}
                   >
                     Remember this device
                   </span>
                 </label>
 
-                <div className="flex items-center gap-1 text-[11px] text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                   <ShieldCheck className="w-3 h-3" />
                   <span>Enterprise Security</span>
                 </div>
@@ -493,7 +493,7 @@ export default function SignInForm({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 px-4 rounded-xl font-semibold text-sm tracking-wide bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_4px_20px_rgba(255,107,0,0.35)] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm tracking-wide bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_4px_20px_rgba(255,107,0,0.35)] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -582,7 +582,7 @@ export default function SignInForm({
                     value={digit}
                     onChange={(e) => handleMfaChange(idx, e.target.value)}
                     onKeyDown={(e) => handleMfaKeyDown(idx, e)}
-                    className={`w-11 sm:w-12 h-13 sm:h-14 text-center text-lg font-bold rounded-xl outline-none transition-all ${isLight
+                    className={`w-9 sm:w-12 h-11 sm:h-14 text-center text-base sm:text-lg font-bold rounded-xl outline-none transition-all ${isLight
                         ? "bg-gray-100 border border-gray-300 text-gray-950 focus:bg-white focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20"
                         : "bg-white/[0.05] border border-white/15 text-white focus:bg-white/[0.1] focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/30"
                       }`}

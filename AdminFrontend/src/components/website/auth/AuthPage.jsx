@@ -16,6 +16,27 @@ import FuturisticCityscape from './FuturisticCityscape';
 import FuturisticHandsBridge from './FuturisticHandsBridge';
 import { buildSignInUrl, buildRegisterUrl } from '../../../utils/authSession';
 
+const FIRE_PARTICLES = [
+  { id: 1,  left: '28%', bottom: '18%', size: 3,   duration: 4.2, delay: 0.0, driftX: -12, color: '#FF7900' },
+  { id: 2,  left: '36%', bottom: '24%', size: 2,   duration: 3.6, delay: 0.7, driftX: 14,  color: '#FFB347' },
+  { id: 3,  left: '44%', bottom: '14%', size: 3.5, duration: 4.8, delay: 1.2, driftX: -8,  color: '#FF5500' },
+  { id: 4,  left: '52%', bottom: '28%', size: 2.5, duration: 3.9, delay: 0.4, driftX: 16,  color: '#FFD07B' },
+  { id: 5,  left: '60%', bottom: '20%', size: 3,   duration: 4.5, delay: 1.8, driftX: -14, color: '#FF7900' },
+  { id: 6,  left: '66%', bottom: '32%', size: 2,   duration: 3.4, delay: 0.9, driftX: 10,  color: '#FFA033' },
+  { id: 7,  left: '33%', bottom: '38%', size: 2.5, duration: 4.1, delay: 2.1, driftX: 12,  color: '#FF6B00' },
+  { id: 8,  left: '48%', bottom: '42%', size: 3.5, duration: 5.0, delay: 0.3, driftX: -16, color: '#FFC36B' },
+  { id: 9,  left: '56%', bottom: '36%', size: 2,   duration: 3.7, delay: 1.5, driftX: 8,   color: '#FF7900' },
+  { id: 10, left: '41%', bottom: '50%', size: 3,   duration: 4.4, delay: 2.5, driftX: -10, color: '#FF4D00' },
+  { id: 11, left: '62%', bottom: '46%', size: 2.5, duration: 3.8, delay: 1.1, driftX: 14,  color: '#FFD07B' },
+  { id: 12, left: '38%', bottom: '58%', size: 2,   duration: 4.6, delay: 0.6, driftX: -12, color: '#FF8C1A' },
+  { id: 13, left: '53%', bottom: '54%', size: 3,   duration: 4.0, delay: 2.0, driftX: 15,  color: '#FF6B00' },
+  { id: 14, left: '46%', bottom: '22%', size: 2,   duration: 3.5, delay: 1.4, driftX: -9,  color: '#FFE0A3' },
+  { id: 15, left: '69%', bottom: '26%', size: 3,   duration: 4.7, delay: 2.8, driftX: -15, color: '#FF7900' },
+  { id: 16, left: '25%', bottom: '30%', size: 2.5, duration: 4.3, delay: 1.9, driftX: 11,  color: '#FFB347' },
+  { id: 17, left: '58%', bottom: '60%', size: 2,   duration: 3.9, delay: 0.2, driftX: -13, color: '#FF5500' },
+  { id: 18, left: '49%', bottom: '12%', size: 3,   duration: 4.9, delay: 2.3, driftX: 9,   color: '#FF9E2C' },
+];
+
 export default function AuthPage({ initialView = 'signin', onClose, selectedPlan = 'pro-plan', initialRecoveryOpen = false }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -145,6 +166,86 @@ export default function AuthPage({ initialView = 'signin', onClose, selectedPlan
           : 'linear-gradient(180deg, #070202 0%, #150604 22%, #240A06 48%, #180503 75%, #080202 100%)',
       }}
     >
+      {/* Background Futuristic Particle Hands Reaching Through Light (Feathered + Gently Animated) */}
+      <div className="fixed inset-0 lg:inset-y-0 lg:left-[40%] lg:-translate-x-1/2 lg:w-[520px] xl:w-[580px] flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+        <motion.div
+          animate={{
+            y: [0, -10, 0],
+            scale: [1, 1.028, 1],
+            rotate: [0, 0.7, 0],
+          }}
+          transition={{
+            duration: 6.5,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className="relative flex items-center justify-center w-full h-full"
+        >
+          <img
+            src="/assets/Futuristic%20Particle%20Hands%20Reaching%20Through%20Light.png"
+            alt=""
+            aria-hidden="true"
+            className={`w-full h-full object-cover md:w-auto md:h-[82vh] md:object-contain select-none transition-all duration-300 ${
+              isLight
+                ? 'opacity-30 brightness-105 contrast-110'
+                : 'opacity-90 brightness-125 contrast-115 saturate-125 mix-blend-screen'
+            }`}
+            style={{
+              maskImage:
+                'radial-gradient(ellipse 56% 62% at 50% 50%, black 34%, rgba(0,0,0,0.45) 60%, transparent 82%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 56% 62% at 50% 50%, black 34%, rgba(0,0,0,0.45) 60%, transparent 82%)',
+            }}
+          />
+        </motion.div>
+
+        {/* Rising Fire / Ember Particles Near Hands */}
+        {!isLight && (
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {FIRE_PARTICLES.map((p) => (
+              <motion.span
+                key={p.id}
+                initial={{ opacity: 0, y: 0, x: 0, scale: 0.6 }}
+                animate={{
+                  opacity: [0, 0.95, 0.75, 0],
+                  y: [0, -130, -240],
+                  x: [0, p.driftX, p.driftX * 0.6],
+                  scale: [0.6, 1.15, 0.35],
+                }}
+                transition={{
+                  duration: p.duration,
+                  delay: p.delay,
+                  repeat: Infinity,
+                  ease: 'easeOut',
+                }}
+                style={{
+                  position: 'absolute',
+                  left: p.left,
+                  bottom: p.bottom,
+                  width: p.size,
+                  height: p.size,
+                  borderRadius: '9999px',
+                  backgroundColor: p.color,
+                  boxShadow: `0 0 ${p.size * 3}px ${p.color}, 0 0 ${p.size * 6}px rgba(255, 107, 0, 0.55)`,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {!isLight && (
+        <motion.div
+          animate={{ opacity: [0.75, 1, 0.75], scale: [0.97, 1.04, 0.97] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          className="fixed inset-0 lg:left-[40%] lg:-translate-x-1/2 lg:w-[700px] pointer-events-none z-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(255, 140, 20, 0.24) 0%, rgba(255, 90, 0, 0.08) 38%, transparent 70%)',
+          }}
+        />
+      )}
+
       {/* Background Architectural Grid Lines & Starfield Dust */}
       <div className={`fixed inset-0 bg-grid-lines pointer-events-none ${isLight ? 'opacity-10' : 'opacity-15'}`} />
       {!isLight && (
@@ -212,30 +313,31 @@ export default function AuthPage({ initialView = 'signin', onClose, selectedPlan
       {/* ========================================================= */}
       {/* 1. TOP HEADER: Fixed in place                             */}
       {/* ========================================================= */}
-      <header className="relative z-30 shrink-0 w-full max-w-[1560px] mx-auto px-5 sm:px-10 pt-4 sm:pt-6 pb-2">
+      <header className="relative z-30 shrink-0 w-full max-w-[1560px] mx-auto px-3 sm:px-10 pt-3 sm:pt-6 pb-2">
         <div className="relative flex items-center justify-between w-full">
           {/* Left: Back to Home Button */}
           <button
             type="button"
             onClick={handleClose}
-            className={`group px-3.5 sm:px-4 py-1.5 rounded-full border text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-200 flex items-center gap-2 active:scale-95 cursor-pointer ${isLight
+            className={`group px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full border text-[11px] sm:text-[13px] font-medium tracking-wide transition-all duration-200 flex items-center gap-1.5 sm:gap-2 active:scale-95 cursor-pointer shrink-0 ${isLight
                 ? 'border-gray-300 bg-white/70 hover:bg-white text-gray-800 shadow-sm'
                 : 'border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white'
               }`}
           >
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-            <span>Back to Home</span>
+            <ArrowLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+            <span className="hidden sm:inline">Back to Home</span>
+            <span className="sm:hidden">Back</span>
           </button>
 
           {/* Center: Original Senti Logo & Branding */}
           <div
             onClick={handleClose}
-            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center gap-2 cursor-pointer group select-none"
+            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center gap-1.5 sm:gap-2 cursor-pointer group select-none"
             title="Back to Home"
           >
-            <div className="relative w-6 h-6 flex items-center justify-center">
+            <div className="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center">
               <svg
-                className={`w-5 h-5 transition-colors ${isLight ? 'text-gray-950 group-hover:text-[#FF7900]' : 'text-white group-hover:text-[#FF7900]'
+                className={`w-4 h-4 sm:w-5 sm:h-5 transition-colors ${isLight ? 'text-gray-950 group-hover:text-[#FF7900]' : 'text-white group-hover:text-[#FF7900]'
                   }`}
                 viewBox="0 0 24 24"
                 fill="none"
@@ -250,7 +352,7 @@ export default function AuthPage({ initialView = 'signin', onClose, selectedPlan
                 <path d="M12 12l9-5" />
               </svg>
             </div>
-            <span className={`text-[19px] tracking-[0.06em] font-light ${isLight ? 'text-gray-950' : 'text-white'
+            <span className={`text-base sm:text-[19px] tracking-[0.06em] font-light ${isLight ? 'text-gray-950' : 'text-white'
               }`}>
               Senti
             </span>
@@ -261,15 +363,15 @@ export default function AuthPage({ initialView = 'signin', onClose, selectedPlan
             type="button"
             onClick={toggleTheme}
             aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 border active:scale-90 cursor-pointer ${isLight
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-300 border active:scale-90 cursor-pointer shrink-0 ${isLight
                 ? 'bg-orange-50 border-orange-200 text-[#FF6B00] hover:bg-orange-100 shadow-sm'
                 : 'bg-white/10 border-white/20 text-yellow-300 hover:bg-white/20 hover:text-yellow-200'
               }`}
           >
             {isLight ? (
-              <Moon className="w-4 h-4 fill-current transition-transform duration-300" />
+              <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current transition-transform duration-300" />
             ) : (
-              <Sun className="w-4 h-4 fill-current transition-transform duration-300" />
+              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current transition-transform duration-300" />
             )}
           </button>
         </div>
@@ -280,9 +382,9 @@ export default function AuthPage({ initialView = 'signin', onClose, selectedPlan
       {/* ========================================================= */}
       <main
         onWheel={handlePageWheel}
-        className="relative z-20 flex-1 w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-col justify-center py-2 sm:py-4 overflow-y-auto no-scrollbar"
+        className="relative z-20 flex-1 w-full max-w-[1560px] mx-auto px-3 sm:px-8 lg:px-10 flex flex-col justify-start sm:justify-center py-2 sm:py-4 overflow-y-auto no-scrollbar"
       >
-        <div className="w-full flex-1 flex flex-col justify-center items-center">
+        <div className="w-full flex-1 flex flex-col justify-start sm:justify-center items-center py-1 sm:py-0">
 
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center max-w-[1400px] mx-auto">
 

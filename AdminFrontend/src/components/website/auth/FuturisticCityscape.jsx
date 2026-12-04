@@ -20,8 +20,8 @@ const FEATURES = [
   },
   {
     icon: Sparkles,
-    title: '24/7 AI Autonomous Agents',
-    desc: 'Always-on agents handling operations',
+    title: '80–90% Workflow Automation',
+    desc: 'Automated HRMS, CRM & payroll workflows',
   },
   {
     icon: ShieldCheck,
@@ -81,7 +81,7 @@ export default function FuturisticCityscape({ isLight }) {
         <p className={`text-sm sm:text-[15px] font-normal leading-relaxed ${
           isLight ? 'text-gray-700' : 'text-gray-300'
         }`}>
-          Your enterprise journey starts here with <span className="font-semibold text-white">HRMSB2B</span>.
+          Your enterprise journey starts here with <span className={`font-semibold ${isLight ? 'text-gray-950' : 'text-white'}`}>HRMSB2B</span>.
         </p>
 
         {/* Glowing Orange Divider with Terminal Node */}
@@ -93,34 +93,34 @@ export default function FuturisticCityscape({ isLight }) {
         </div>
       </div>
 
-      {/* 2. Auto-Fading Feature Glass Cards (Non-scrollable, smooth cross-fade) */}
+      {/* 2. Static Glass Card Shells with Smooth Inner Content Cross-Fade (No backdrop-blur snap) */}
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative z-10 mt-4 pt-1"
+        className="relative z-10 mt-4 pt-1 space-y-2.5"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeSet}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: 'easeInOut' }}
-            className="space-y-2.5"
-          >
-            {visibleCards.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="group flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl backdrop-blur-xl border transition-all duration-200 cursor-default"
-                  style={{
-                    background: isLight
-                      ? 'rgba(255, 255, 255, 0.75)'
-                      : 'linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(30, 8, 5, 0.45) 100%)',
-                    borderColor: isLight ? 'rgba(255, 121, 0, 0.25)' : 'rgba(255, 121, 0, 0.25)',
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.15)',
-                  }}
+        {visibleCards.map((item, idx) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={idx}
+              className="group flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl backdrop-blur-md border transition-colors duration-200 cursor-default"
+              style={{
+                background: isLight
+                  ? 'rgba(255, 255, 255, 0.65)'
+                  : 'linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(24, 7, 4, 0.38) 100%)',
+                borderColor: 'rgba(255, 121, 0, 0.25)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.12)',
+              }}
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${activeSet}-${item.title}`}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.35, ease: 'easeInOut' }}
+                  className="flex items-center gap-3.5 w-full"
                 >
                   {/* Icon Glass Square */}
                   <div
@@ -135,7 +135,7 @@ export default function FuturisticCityscape({ isLight }) {
                   </div>
 
                   {/* Text Content */}
-                  <div className="space-y-0.5">
+                  <div className="space-y-0.5 min-w-0">
                     <h4 className={`text-sm sm:text-[15px] font-bold leading-tight ${isLight ? 'text-gray-950' : 'text-white'}`}>
                       {item.title}
                     </h4>
@@ -143,11 +143,11 @@ export default function FuturisticCityscape({ isLight }) {
                       {item.desc}
                     </p>
                   </div>
-                </div>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          );
+        })}
       </div>
 
     </div>

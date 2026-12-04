@@ -10,17 +10,20 @@ import {
   Users,
   Zap,
   Globe2,
-  Award
+  Award,
+  Phone,
+  Mail,
+  MapPin
 } from 'lucide-react';
 
 const TRUSTED_LOGOS = [
   {
     name: 'Amazon',
     svg: (
-      <svg className="h-6 w-auto fill-current" viewBox="0 0 100 30">
-        <path d="M59.3 22.8c-7.8 5.7-19.1 8.8-28.7 8.8-13.6 0-25.8-5-30.6-13.5-.4-.7-.2-1.6.5-1.9.7-.3 1.5-.1 1.9.6 4.3 7.7 15.6 12.2 28.2 12.2 9 0 19.6-3 27-8.3.8-.5 1.7.3 1.2 1.1-.1.3-.3.7-.5 1z" />
-        <path d="M62.2 20.3c-.6-.8-4.2-.4-5.8-.2-.5.1-.6-.4-.2-.7 2.7-1.9 7.1-1.3 7.6-.7.6.7-.2 5.1-2.7 7.2-.4.3-.8.1-.6-.4.5-1.3 2.3-4.4 1.7-5.2z" />
-        <path d="M14.7 17.5c0 3.2-1.8 4.9-4.8 4.9-2.7 0-4.5-1.7-4.5-4.9 0-3.3 1.8-5 4.6-5 2.9 0 4.7 1.8 4.7 5zm2.8 0c0-4.7-3.2-7.3-7.5-7.3-4.4 0-7.4 2.6-7.4 7.3s3.1 7.2 7.4 7.2c4.3 0 7.5-2.5 7.5-7.2zm9.8 6.9h2.7V10.5h-2.7v2.1c-1.1-1.5-2.7-2.4-4.8-2.4-4.1 0-7.1 2.8-7.1 7.1 0 4.4 3 7.1 7.1 7.1 2.1 0 3.8-.9 4.8-2.4v2.4zm-4.6-2.3c-2.7 0-4.5-1.8-4.5-4.8s1.8-4.8 4.5-4.8 4.5 1.8 4.5 4.8-1.8 4.8-4.5 4.8zm15.4 2.3h2.7v-7.9c0-2.8 1.4-4.2 3.6-4.2 2 0 3.2 1.3 3.2 3.8v8.3h2.7v-8.7c0-3.7-2.1-5.8-5.3-5.8-2.3 0-4.1 1.1-5 2.9v-2.5h-2.7v14.1zm19.6 0h2.7V10.5H55v2.1c-1.1-1.5-2.7-2.4-4.8-2.4-4.1 0-7.1 2.8-7.1 7.1 0 4.4 3 7.1 7.1 7.1 2.1 0 3.8-.9 4.8-2.4v2.4zm-4.6-2.3c-2.7 0-4.5-1.8-4.5-4.8s1.8-4.8 4.5-4.8 4.5 1.8 4.5 4.8-1.8 4.8-4.5 4.8z" />
+      <svg className="h-7 w-auto fill-current" viewBox="0 0 92 28">
+        <text x="2" y="17" className="font-bold text-[17px]" fill="currentColor" letterSpacing="-0.02em">amazon</text>
+        <path d="M12 21c14 6 32 6 46 0" stroke="#FF6B00" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        <path d="M54 19l5 1-2 4" stroke="#FF6B00" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
     ),
   },
@@ -61,9 +64,9 @@ const TRUSTED_LOGOS = [
   {
     name: 'Vercel',
     svg: (
-      <svg className="h-6 w-auto fill-current" viewBox="0 0 75 24">
+      <svg className="h-6 w-auto fill-current" viewBox="0 0 85 24">
         <path d="M8 4L16 18H0L8 4Z" fill="currentColor" />
-        <text x="24" y="16" className="font-semibold text-[14px]" fill="currentColor" letterSpacing="0.04em">▲ Vercel</text>
+        <text x="23" y="16" className="font-semibold text-[14px]" fill="currentColor" letterSpacing="0.04em">Vercel</text>
       </svg>
     ),
   },
@@ -78,6 +81,7 @@ export default function CustomerTrustSection() {
       {/* CUSTOMER-TRUST SECTION CONTAINING COMPANY LOGOS           */}
       {/* ========================================================= */}
       <section
+        id="trusted-leaders"
         className={`relative w-full py-16 sm:py-24 px-5 sm:px-10 transition-colors duration-300 ${
           isLight ? 'bg-[#EFE9E4]' : 'bg-[#0a0404]'
         }`}
@@ -120,15 +124,105 @@ export default function CustomerTrustSection() {
             ))}
           </motion.div>
 
+          {/* Company Contact & Office Details */}
+          <div className={`pt-8 sm:pt-10 border-t text-left grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${
+            isLight ? 'border-gray-300/80' : 'border-white/10'
+          }`}>
+            {/* Call Us */}
+            <div className={`rounded-2xl p-4 sm:p-5 border transition-colors ${
+              isLight ? 'bg-white/75 border-gray-200/80' : 'bg-white/[0.03] border-white/10'
+            }`}>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <h4 className={`text-xs sm:text-sm font-bold tracking-wide uppercase ${
+                  isLight ? 'text-gray-900' : 'text-white'
+                }`}>
+                  Call Us
+                </h4>
+              </div>
+              <div className={`space-y-1 text-xs sm:text-[13px] ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>
+                <a href="tel:+918130787194" className="block hover:text-[#FF6B00] transition-colors">
+                  +91 8130787194
+                </a>
+                <a href="tel:01204145519" className="block hover:text-[#FF6B00] transition-colors">
+                  0120-4145519
+                </a>
+              </div>
+            </div>
+
+            {/* Email Us */}
+            <div className={`rounded-2xl p-4 sm:p-5 border transition-colors ${
+              isLight ? 'bg-white/75 border-gray-200/80' : 'bg-white/[0.03] border-white/10'
+            }`}>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <h4 className={`text-xs sm:text-sm font-bold tracking-wide uppercase ${
+                  isLight ? 'text-gray-900' : 'text-white'
+                }`}>
+                  Email Us
+                </h4>
+              </div>
+              <div className={`text-xs sm:text-[13px] break-all ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>
+                <a href="mailto:info@bhoomitechzone.in" className="hover:text-[#FF6B00] transition-colors">
+                  info@bhoomitechzone.in
+                </a>
+              </div>
+            </div>
+
+            {/* India Office */}
+            <div className={`rounded-2xl p-4 sm:p-5 border transition-colors ${
+              isLight ? 'bg-white/75 border-gray-200/80' : 'bg-white/[0.03] border-white/10'
+            }`}>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <h4 className={`text-xs sm:text-sm font-bold tracking-wide uppercase ${
+                  isLight ? 'text-gray-900' : 'text-white'
+                }`}>
+                  India Office
+                </h4>
+              </div>
+              <p className={`text-xs sm:text-[13px] leading-relaxed ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>
+                A-43, A Block, Sector 63<br />
+                Noida, Uttar Pradesh 201301
+              </p>
+            </div>
+
+            {/* USA Office */}
+            <div className={`rounded-2xl p-4 sm:p-5 border transition-colors ${
+              isLight ? 'bg-white/75 border-gray-200/80' : 'bg-white/[0.03] border-white/10'
+            }`}>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <h4 className={`text-xs sm:text-sm font-bold tracking-wide uppercase ${
+                  isLight ? 'text-gray-900' : 'text-white'
+                }`}>
+                  USA Office
+                </h4>
+              </div>
+              <p className={`text-xs sm:text-[13px] leading-relaxed ${isLight ? 'text-gray-700' : 'text-gray-300'}`}>
+                15442 Ventura Blvd. Ste 201-1736<br />
+                Sherman Oaks, CA 91403
+              </p>
+            </div>
+          </div>
+
           {/* Bottom Footer Info */}
-          <div className={`pt-12 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-4 ${
+          <div className={`pt-8 sm:pt-12 border-t flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs gap-4 ${
             isLight ? 'border-gray-300/80 text-gray-600' : 'border-white/10 text-gray-500'
           }`}>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-center">
               <span className={`font-semibold ${isLight ? 'text-gray-900' : 'text-gray-300'}`}>Senti</span>
               <span>© 2026 Senti Technologies Inc. All rights reserved.</span>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
               <a href="#privacy" className={`transition-colors ${isLight ? 'hover:text-black' : 'hover:text-gray-300'}`}>Privacy Policy</a>
               <a href="#terms" className={`transition-colors ${isLight ? 'hover:text-black' : 'hover:text-gray-300'}`}>Terms of Service</a>
               <a href="#security" className={`transition-colors ${isLight ? 'hover:text-black' : 'hover:text-gray-300'}`}>Security & Compliance</a>

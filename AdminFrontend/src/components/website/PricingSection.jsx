@@ -187,10 +187,10 @@ export default function PricingSection({ onOpenRegister }) {
         <div className="text-center max-w-[680px] mx-auto space-y-2.5 mb-7 sm:mb-9">
 
           {/* Section Pill */}
-          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border backdrop-blur-md ${isLight ? 'bg-black/[0.04] border-black/10' : 'bg-white/[0.06] border-white/10'
+          <div className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border backdrop-blur-md ${isLight ? 'bg-black/[0.04] border-black/10' : 'bg-white/[0.06] border-white/10'
             }`}>
-            <Sparkles className="w-3 h-3 text-[#FF6B00]" />
-            <span className={`text-[10px] font-semibold tracking-widest uppercase ${isLight ? 'text-gray-800' : 'text-gray-300'
+            <Sparkles className="w-3 h-3 text-[#FF6B00] shrink-0" />
+            <span className={`text-[9px] sm:text-[10px] font-semibold tracking-wider sm:tracking-widest uppercase whitespace-nowrap ${isLight ? 'text-gray-800' : 'text-gray-300'
               }`}>
               Subscription Plans & Free Trials
             </span>
@@ -216,7 +216,7 @@ export default function PricingSection({ onOpenRegister }) {
               <button
                 type="button"
                 onClick={() => setBillingCycle('monthly')}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 z-10 cursor-pointer ${billingCycle === 'monthly'
+                className={`relative px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors duration-200 z-10 cursor-pointer ${billingCycle === 'monthly'
                     ? isLight ? 'text-white font-semibold' : 'text-black font-semibold'
                     : isLight ? 'text-gray-600 hover:text-black' : 'text-gray-400 hover:text-white'
                   }`}
@@ -235,7 +235,7 @@ export default function PricingSection({ onOpenRegister }) {
               <button
                 type="button"
                 onClick={() => setBillingCycle('yearly')}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 flex items-center gap-1.5 z-10 cursor-pointer ${billingCycle === 'yearly'
+                className={`relative px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors duration-200 flex items-center gap-1 sm:gap-1.5 z-10 cursor-pointer ${billingCycle === 'yearly'
                     ? isLight ? 'text-white font-semibold' : 'text-black font-semibold'
                     : isLight ? 'text-gray-600 hover:text-black' : 'text-gray-400 hover:text-white'
                   }`}
@@ -271,7 +271,7 @@ export default function PricingSection({ onOpenRegister }) {
 
               return (
                 <div
-                  className={`relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 backdrop-blur-md border transition-all duration-300 h-full ${isLight
+                  className={`relative flex flex-col justify-between rounded-2xl p-4 sm:p-6 md:p-8 md:min-h-[470px] backdrop-blur-md border transition-all duration-300 h-full overflow-hidden ${isLight
                       ? plan.featured
                         ? 'bg-white/95 border-[#FF6B00]/40 shadow-[0_12px_36px_rgba(255,107,0,0.12)]'
                         : 'bg-white/95 border-gray-200/90 shadow-[0_12px_36px_rgba(0,0,0,0.06)]'
@@ -283,33 +283,33 @@ export default function PricingSection({ onOpenRegister }) {
                     className={`absolute inset-0 rounded-2xl bg-gradient-to-b ${plan.highlightColor} pointer-events-none opacity-70`}
                   />
 
-                  <div className="relative z-10 space-y-3.5">
+                  <div className="relative z-10 space-y-3.5 md:space-y-5">
 
                     {/* Top: Plan Name & Badge */}
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className={`text-[10px] font-bold tracking-widest uppercase block ${isLight ? 'text-gray-500' : 'text-gray-400'
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className={`text-[9.5px] sm:text-[10px] font-bold tracking-widest uppercase block ${isLight ? 'text-gray-500' : 'text-gray-400'
                           }`}>
                           Subscription Plan {cycle === 'yearly' && <span className="text-[#FF6B00]">· Annual</span>}
                         </span>
-                        <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${isLight ? 'text-gray-950' : 'text-white'
+                        <h3 className={`text-base sm:text-xl font-bold tracking-tight ${isLight ? 'text-gray-950' : 'text-white'
                           }`}>
                           {plan.name}
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         {cycle === 'yearly' && (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 text-[9px] font-extrabold uppercase tracking-wide">
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 text-[9px] font-extrabold uppercase tracking-wide whitespace-nowrap">
                             7% Saved
                           </span>
                         )}
                         {plan.featured ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FF6B00] text-[#0A0505] text-[10px] font-bold tracking-wider shadow-[0_0_12px_rgba(255,107,0,0.4)]">
+                          <span className="px-2 py-0.5 sm:px-2.5 rounded-full bg-[#FF6B00] text-[#0A0505] text-[9px] sm:text-[10px] font-bold tracking-wider shadow-[0_0_12px_rgba(255,107,0,0.4)] whitespace-nowrap">
                             {plan.badge}
                           </span>
                         ) : (
-                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium border ${isLight
+                          <span className={`px-2 py-0.5 sm:px-2.5 rounded-full text-[9px] sm:text-[10px] font-medium border whitespace-nowrap ${isLight
                               ? 'bg-gray-100 text-gray-700 border-gray-200'
                               : 'bg-white/10 text-gray-300 border-white/15'
                             }`}>
@@ -320,18 +320,18 @@ export default function PricingSection({ onOpenRegister }) {
                     </div>
 
                     {/* Pricing Display */}
-                    <div className={`pt-1 pb-2.5 border-b flex items-baseline justify-between ${isLight ? 'border-gray-200' : 'border-white/10'
+                    <div className={`pt-1 pb-2.5 border-b flex flex-wrap items-baseline justify-between gap-2 ${isLight ? 'border-gray-200' : 'border-white/10'
                       }`}>
                       <div>
                         <div className="flex items-baseline gap-1.5">
-                          <span className={`text-3xl sm:text-[34px] font-extrabold tracking-tight ${isLight ? 'text-gray-950' : 'text-white'
+                          <span className={`text-2xl sm:text-[34px] font-extrabold tracking-tight ${isLight ? 'text-gray-950' : 'text-white'
                             }`}>
                             ₹{Number(price).toLocaleString('en-IN')}
                           </span>
                           <span className={`text-xs ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>/ mo</span>
                         </div>
                         {cycle === 'yearly' ? (
-                          <span className="text-[10px] text-emerald-600 block mt-0.5 font-medium">
+                          <span className="text-[10px] text-emerald-500 block mt-0.5 font-medium">
                             7% off applied {billedAnnuallyText}
                           </span>
                         ) : (
@@ -342,29 +342,29 @@ export default function PricingSection({ onOpenRegister }) {
                         )}
                       </div>
 
-                      <div className="text-right">
-                        <span className="text-[11px] font-semibold text-[#FF6B00] block">
+                      <div className="text-left sm:text-right shrink-0">
+                        <span className="text-[11px] font-semibold text-[#FF6B00] block whitespace-nowrap">
                           {plan.trialDays}-Day Free Trial
                         </span>
-                        <span className={`text-[10px] ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>Zero card charge</span>
+                        <span className={`text-[10px] whitespace-nowrap ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>Zero card charge</span>
                       </div>
                     </div>
 
                     {/* Limits Bar: Team Limit & Admin Control */}
-                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-[11px]">
                       <div className={`rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 border ${isLight
                           ? 'bg-gray-50 border-gray-200 text-gray-700'
                           : 'bg-white/[0.04] border-white/[0.08] text-gray-300'
                         }`}>
                         <Users className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
-                        <span className="truncate">{plan.teamSize}</span>
+                        <span>{plan.teamSize}</span>
                       </div>
                       <div className={`rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 border ${isLight
                           ? 'bg-gray-50 border-gray-200 text-gray-700'
                           : 'bg-white/[0.04] border-white/[0.08] text-gray-300'
                         }`}>
                         <Shield className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
-                        <span className="truncate">{plan.adminSeats}</span>
+                        <span>{plan.adminSeats}</span>
                       </div>
                     </div>
 
@@ -378,12 +378,12 @@ export default function PricingSection({ onOpenRegister }) {
                     </div>
 
                     {/* Included Modules */}
-                    <div className="space-y-1.5 pt-0.5">
+                    <div className="space-y-1.5 md:space-y-2.5 pt-0.5 md:pt-1">
                       <span className={`text-[10px] font-bold tracking-wider uppercase block ${isLight ? 'text-gray-500' : 'text-gray-400'
                         }`}>
                         Included Modules
                       </span>
-                      <ul className="space-y-1.5 text-xs">
+                      <ul className="space-y-1.5 md:space-y-2.5 text-xs">
                         {plan.modules.map((mod, i) => (
                           <li key={i} className="flex items-center gap-2">
                             <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -397,12 +397,12 @@ export default function PricingSection({ onOpenRegister }) {
                   </div>
 
                   {/* Bottom CTA Button */}
-                  <div className={`relative z-10 pt-3.5 mt-3.5 border-t ${isLight ? 'border-gray-200' : 'border-white/10'
+                  <div className={`relative z-10 pt-3.5 mt-3.5 md:pt-5 md:mt-6 border-t ${isLight ? 'border-gray-200' : 'border-white/10'
                     }`}>
                     <button
                       type="button"
                       onClick={() => handlePlanClick(plan.slug || plan.id)}
-                      className={`w-full py-2.5 px-4 rounded-full font-semibold text-xs sm:text-[13px] tracking-wide transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${isLight && !plan.featured
+                      className={`w-full py-2 px-3 sm:py-2.5 sm:px-4 md:py-3 rounded-full font-semibold text-[11px] sm:text-[13px] tracking-wide transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${isLight && !plan.featured
                           ? 'border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-900 shadow-sm'
                           : plan.buttonStyle
                         }`}

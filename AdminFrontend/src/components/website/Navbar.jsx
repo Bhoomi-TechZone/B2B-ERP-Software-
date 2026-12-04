@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../hooks/useAuth';
-import { Sun, Moon, LayoutDashboard, User } from 'lucide-react';
+import { Sun, Moon, LayoutDashboard, X, Home, Sparkles, Layers, Star, CreditCard, ShieldCheck, ArrowRight } from 'lucide-react';
 import { buildSignInUrl, buildRegisterUrl } from '../../utils/authSession';
 
 export default function Navbar({ onOpenAuth }) {
@@ -31,28 +31,60 @@ export default function Navbar({ onOpenAuth }) {
     }
   };
 
+  const scrollToSection = (sectionId) => {
+    setMobileMenuOpen(false);
+    if (!sectionId || sectionId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const NAV_SECTIONS = [
+    { id: 'top', label: 'Overview', icon: Home },
+    { id: 'automation-hub', label: 'Automation', icon: Sparkles },
+    { id: 'product-suite', label: 'Product Suite', icon: Layers },
+    { id: 'customer-stories', label: 'Customer Stories', icon: Star },
+    { id: 'pricing', label: 'Pricing', icon: CreditCard },
+    { id: 'trusted-leaders', label: 'Trusted By', icon: ShieldCheck },
+  ];
+
   return (
-    <header id="main-nav" className="hero-nav fixed top-0 left-0 right-0 z-50 h-[68px] glass-nav will-change-transform transition-colors duration-300">
-      <div className="max-w-[1340px] h-full mx-auto px-6 sm:px-10 flex items-center justify-between relative">
+    <header id="main-nav" className="hero-nav fixed top-0 left-0 right-0 z-50 h-[56px] sm:h-[68px] glass-nav will-change-transform transition-colors duration-300">
+      <div className="max-w-[1340px] h-full mx-auto px-3 sm:px-10 flex items-center justify-between relative">
 
         {/* Left Side Navigation Links (hidden on mobile, visible on tablet/desktop) */}
-        <nav className="hidden md:flex items-center gap-7 md:gap-9">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           <a
-            href="#solutions"
+            href="#automation-hub"
+            onClick={(e) => { e.preventDefault(); scrollToSection('automation-hub'); }}
             className={`text-[13px] md:text-[14px] font-light transition-colors duration-200 tracking-wide ${isLight ? 'text-gray-700 hover:text-black' : 'text-white/85 hover:text-white'
               }`}
           >
-            Solutions
+            Automation
           </a>
           <a
-            href="#services"
+            href="#product-suite"
+            onClick={(e) => { e.preventDefault(); scrollToSection('product-suite'); }}
             className={`text-[13px] md:text-[14px] font-light transition-colors duration-200 tracking-wide ${isLight ? 'text-gray-700 hover:text-black' : 'text-white/85 hover:text-white'
               }`}
           >
-            Services
+            Product Suite
+          </a>
+          <a
+            href="#customer-stories"
+            onClick={(e) => { e.preventDefault(); scrollToSection('customer-stories'); }}
+            className={`text-[13px] md:text-[14px] font-light transition-colors duration-200 tracking-wide ${isLight ? 'text-gray-700 hover:text-black' : 'text-white/85 hover:text-white'
+              }`}
+          >
+            Stories
           </a>
           <a
             href="#pricing"
+            onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }}
             className={`text-[13px] md:text-[14px] font-light transition-colors duration-200 tracking-wide ${isLight ? 'text-gray-700 hover:text-black' : 'text-white/85 hover:text-white'
               }`}
           >
@@ -60,16 +92,16 @@ export default function Navbar({ onOpenAuth }) {
           </a>
         </nav>
 
-        {/* Center: Senti Logo & Brand (Independently Centered) */}
+        {/* Center: Senti Logo & Brand (Left on mobile, Centered on desktop) */}
         <div
           onClick={handleLogoClick}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 select-none pointer-events-auto cursor-pointer group"
+          className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex items-center gap-1.5 sm:gap-2 select-none pointer-events-auto cursor-pointer group shrink-0"
           title="Back to Top"
         >
-          <div className="relative w-6 h-6 flex items-center justify-center">
+          <div className="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center">
             {/* Elegant geometric logo mark */}
             <svg
-              className={`w-5 h-5 transition-colors duration-300 ${isLight ? 'text-gray-950 group-hover:text-[#FF7A18]' : 'text-white group-hover:text-[#FF7A18]'
+              className={`w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-300 ${isLight ? 'text-gray-950 group-hover:text-[#FF7A18]' : 'text-white group-hover:text-[#FF7A18]'
                 }`}
               viewBox="0 0 24 24"
               fill="none"
@@ -85,21 +117,21 @@ export default function Navbar({ onOpenAuth }) {
             </svg>
             <div className="absolute inset-0 bg-[#FF7A18]/20 blur-md rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </div>
-          <span className={`text-[19px] tracking-[0.06em] font-light transition-colors ${isLight ? 'text-gray-950 group-hover:text-black' : 'text-white group-hover:text-white/90'
+          <span className={`text-[16px] sm:text-[19px] tracking-[0.06em] font-light transition-colors ${isLight ? 'text-gray-950 group-hover:text-black' : 'text-white group-hover:text-white/90'
             }`}>
             Senti
           </span>
         </div>
 
         {/* Right Side: Theme Toggle, Dashboard / Sign In / Register Buttons & Minimal Hamburger Icon */}
-        <div className="flex items-center gap-3 sm:gap-5">
-          {/* Light / Dark Mode Toggle Button */}
+        <div className="flex items-center gap-2 sm:gap-5">
+          {/* Light / Dark Mode Toggle Button (hidden on mobile, available in mobile drawer) */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 border active:scale-90 cursor-pointer ${isLight
+            className={`hidden sm:flex w-9 h-9 rounded-full items-center justify-center transition-all duration-300 border active:scale-90 cursor-pointer ${isLight
                 ? 'bg-orange-50 border-orange-200 text-[#FF6B00] hover:bg-orange-100 shadow-sm'
                 : 'bg-white/10 border-white/20 text-yellow-300 hover:bg-white/20 hover:text-yellow-200'
               }`}
@@ -115,9 +147,9 @@ export default function Navbar({ onOpenAuth }) {
             <button
               type="button"
               onClick={handleDashboardClick}
-              className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_2px_12px_rgba(255,107,0,0.35)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-2 text-[9.5px] sm:text-xs font-semibold px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#FF6B00] hover:bg-[#FF7B18] text-[#0A0505] shadow-[0_2px_12px_rgba(255,107,0,0.35)] transition-all cursor-pointer whitespace-nowrap"
             >
-              <LayoutDashboard className="w-3.5 h-3.5" />
+              <LayoutDashboard className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>Go to Dashboard</span>
             </button>
           ) : (
@@ -126,7 +158,9 @@ export default function Navbar({ onOpenAuth }) {
               <button
                 type="button"
                 onClick={handleSignIn}
-                className={`hidden sm:inline-flex items-center text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${isLight ? 'text-gray-700 hover:text-black' : 'text-white/85 hover:text-white'
+                className={`inline-flex items-center text-[10px] sm:text-xs font-semibold tracking-wide px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none border sm:border-0 transition-all duration-200 cursor-pointer whitespace-nowrap ${isLight
+                    ? 'border-gray-300 bg-white/80 text-gray-800 hover:text-black sm:bg-transparent sm:text-gray-700'
+                    : 'border-white/25 bg-white/10 text-white hover:bg-white/20 sm:bg-transparent sm:text-white/85 sm:hover:text-white'
                   }`}
               >
                 Sign In
@@ -158,86 +192,124 @@ export default function Navbar({ onOpenAuth }) {
         </div>
       </div>
 
-      {/* Mobile Drawer (Responsive fallback) */}
+      {/* Website Sidebar Drawer (Linked to all Website Sections) */}
       {mobileMenuOpen && (
-        <div className={`sm:hidden absolute top-[68px] left-0 w-full backdrop-blur-xl border-b p-6 flex flex-col gap-4 animate-in fade-in duration-200 ${isLight ? 'bg-white/95 border-gray-200 text-gray-900' : 'bg-[#180808]/95 border-white/10 text-white'
-          }`}>
-          <div className="flex items-center justify-between pb-3 border-b border-gray-200/50">
-            <span className="text-sm font-semibold">Theme</span>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium ${isLight ? 'bg-orange-50 border-orange-200 text-[#FF6B00]' : 'bg-white/10 border-white/20 text-yellow-300'
-                }`}
-            >
-              {isLight ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-              <span>{isLight ? 'Dark Mode' : 'Light Mode'}</span>
-            </button>
-          </div>
-          <a
-            href="#solutions"
+        <>
+          {/* Backdrop */}
+          <div
             onClick={() => setMobileMenuOpen(false)}
-            className={`text-base py-1 transition-colors ${isLight ? 'hover:text-[#FF6B00] text-gray-800' : 'hover:text-[#FF6B00] text-white/90'
-              }`}
-          >
-            Solutions
-          </a>
-          <a
-            href="#services"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`text-base py-1 transition-colors ${isLight ? 'hover:text-[#FF6B00] text-gray-800' : 'hover:text-[#FF6B00] text-white/90'
-              }`}
-          >
-            Services
-          </a>
-          <a
-            href="#pricing"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`text-base py-1 transition-colors ${isLight ? 'hover:text-[#FF6B00] text-gray-800' : 'hover:text-[#FF6B00] text-white/90'
-              }`}
-          >
-            Pricing
-          </a>
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity"
+          />
 
-          {isAuthenticated ? (
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleDashboardClick();
-              }}
-              className="mt-2 text-xs uppercase tracking-widest text-center py-2.5 rounded-full bg-[#FF6B00] text-[#0A0505] font-semibold"
-            >
-              Go to Dashboard
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleSignIn();
-                }}
-                className="text-base py-1 text-left font-medium text-[#FF6B00] cursor-pointer"
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleRegister();
-                }}
-                className={`mt-2 text-xs uppercase tracking-widest text-center py-2.5 rounded-full border font-medium cursor-pointer ${isLight
-                    ? 'border-gray-400/50 text-gray-900 hover:bg-black/5'
-                    : 'border-white/30 text-white hover:bg-white/10'
-                  }`}
-              >
-                REGISTER
-              </button>
-            </>
-          )}
-        </div>
+          {/* Slide-over Sidebar */}
+          <aside
+            className={`fixed top-0 right-0 z-50 h-screen w-[270px] sm:w-[310px] border-l p-5 flex flex-col justify-between shadow-2xl transition-transform duration-200 ${isLight
+                ? 'bg-white/95 border-gray-200 text-gray-900'
+                : 'bg-[#140605]/95 border-white/10 text-white'
+              } backdrop-blur-xl`}
+          >
+            <div className="space-y-5 overflow-y-auto no-scrollbar">
+              {/* Sidebar Header */}
+              <div className={`flex items-center justify-between pb-3.5 border-b ${isLight ? 'border-gray-200' : 'border-white/10'}`}>
+                <span className="text-sm font-semibold tracking-wide">Navigation</span>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close sidebar"
+                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isLight ? 'hover:bg-gray-100 text-gray-600' : 'hover:bg-white/10 text-gray-300'}`}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Theme Switcher */}
+              <div className={`flex items-center justify-between pb-3.5 border-b ${isLight ? 'border-gray-200' : 'border-white/10'}`}>
+                <span className="text-xs font-medium opacity-80">Theme</span>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-medium cursor-pointer ${isLight ? 'bg-orange-50 border-orange-200 text-[#FF6B00]' : 'bg-white/10 border-white/20 text-yellow-300'
+                    }`}
+                >
+                  {isLight ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+                  <span>{isLight ? 'Dark Mode' : 'Light Mode'}</span>
+                </button>
+              </div>
+
+              {/* Linked Website Sections */}
+              <div className="space-y-1">
+                <span className={`text-[10px] font-bold tracking-widest uppercase block px-2 mb-2 ${isLight ? 'text-gray-400' : 'text-gray-500'}`}>
+                  Explore Website
+                </span>
+                {NAV_SECTIONS.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(section.id);
+                      }}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${isLight
+                          ? 'text-gray-800 hover:bg-orange-50 hover:text-[#FF6B00]'
+                          : 'text-white/90 hover:bg-white/10 hover:text-[#FF6B00]'
+                        }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                        <span>{section.label}</span>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Auth Actions */}
+            <div className={`pt-4 border-t flex flex-col gap-2 ${isLight ? 'border-gray-200' : 'border-white/10'}`}>
+              {isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleDashboardClick();
+                  }}
+                  className="w-full text-xs uppercase tracking-widest text-center py-2.5 rounded-full bg-[#FF6B00] text-[#0A0505] font-semibold cursor-pointer"
+                >
+                  Go to Dashboard
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleSignIn();
+                    }}
+                    className="w-full text-xs uppercase tracking-widest text-center py-2.5 rounded-full bg-[#FF6B00] text-[#0A0505] font-semibold cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleRegister();
+                    }}
+                    className={`w-full text-xs uppercase tracking-widest text-center py-2.5 rounded-full border font-medium cursor-pointer ${isLight
+                        ? 'border-gray-300 text-gray-900 hover:bg-black/5'
+                        : 'border-white/25 text-white hover:bg-white/10'
+                      }`}
+                  >
+                    REGISTER
+                  </button>
+                </>
+              )}
+            </div>
+          </aside>
+        </>
       )}
     </header>
   );

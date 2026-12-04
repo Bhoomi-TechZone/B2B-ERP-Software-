@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "../../context/ThemeContext";
 import {
   Sparkles,
@@ -23,6 +23,8 @@ import {
   Briefcase,
   Layers,
   ArrowRight,
+  Phone,
+  X,
 } from "lucide-react";
 
 const CARDS_DATA = [
@@ -130,7 +132,7 @@ const CARDS_DATA = [
     description:
       "Eliminate scheduling conflicts and manual timesheets. Auto-generate weekly shift rosters across departments, capture daily punch-in/out logs, and manage multi-level leave approvals effortlessly.",
     highlights: [
-      "1-click AI/Auto shift roster generator",
+      "1-click automated shift roster generator",
       "Real-time punch logs & overtime tracking",
       "Multi-tier leave requests & approval workflows",
     ],
@@ -185,6 +187,7 @@ export default function AIAgentsSection() {
   const [hasEntered, setHasEntered] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [atsHired, setAtsHired] = useState(false);
+  const [chatMenuOpen, setChatMenuOpen] = useState(false);
 
   const totalCards = CARDS_DATA.length;
 
@@ -621,7 +624,7 @@ export default function AIAgentsSection() {
 
   return (
     <section
-      id="ai-agents-hub"
+      id="automation-hub"
       className="relative w-full h-full min-h-screen flex flex-col justify-between overflow-hidden pt-8 sm:pt-10 lg:pt-12 pb-5 sm:pb-6 lg:pb-8 px-4 sm:px-8 lg:px-14 select-none transition-colors duration-300"
       style={{
         background: isLight
@@ -682,17 +685,17 @@ export default function AIAgentsSection() {
               className={`flex-1 mx-3 sm:mx-8 border-b border-dashed ${isLight ? "border-gray-400/40" : "border-white/20"}`}
             />
 
-            {/* Right: Outlined button labelled "Explore Agent Hub" */}
+            {/* Right: Outlined button labelled "Explore Automation" */}
             <button
               type="button"
-              className={`group px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border active:scale-95 text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-200 shadow-sm flex items-center gap-1.5 shrink-0 ${isLight
+              className={`group px-3 sm:px-5 py-1 sm:py-2 rounded-full border active:scale-95 text-[10px] sm:text-[13px] font-medium tracking-wide transition-all duration-200 shadow-sm flex items-center gap-1 sm:gap-1.5 shrink-0 ${isLight
                   ? "border-gray-300 bg-white/80 hover:bg-white text-gray-900 shadow-sm"
                   : "border-white/20 bg-white/10 hover:bg-white/20 text-white"
                 }`}
             >
-              <span>Explore Agent Hub</span>
+              <span>Explore Automation</span>
               <ArrowUpRight
-                className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isLight ? "text-gray-700" : "text-gray-300"
+                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isLight ? "text-gray-700" : "text-gray-300"
                   }`}
               />
             </button>
@@ -706,7 +709,7 @@ export default function AIAgentsSection() {
                 className={`text-2xl sm:text-3xl md:text-[36px] lg:text-[40px] font-[500] tracking-[-0.025em] leading-[1.12] ${isLight ? "text-gray-950" : "text-white"
                   }`}
               >
-                Built-in AI agents that work for you 24/7.
+                Built-in automation that runs 80–90% of your operations 24/7.
               </h2>
             </div>
 
@@ -716,15 +719,15 @@ export default function AIAgentsSection() {
                 className={`text-xs sm:text-[13px] md:text-[14px] font-light leading-relaxed ${isLight ? "text-gray-700" : "text-gray-300"
                   }`}
               >
-                Automate your entire organization from revenue growth to
-                workforce compliance. Always-on intelligent agents handling
-                pipelines, people, projects, and payroll.
+                Automate 80–90% of your daily company workflows across HRMS,
+                CRM, projects, and payroll—eliminating manual follow-ups and
+                repetitive admin work.
               </p>
             </div>
           </div>
 
           {/* Quick Category Tabs Bar */}
-          <div className="hidden sm:flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 mb-2">
             {CARDS_DATA.map((card, idx) => (
               <button
                 key={card.id}
@@ -733,7 +736,7 @@ export default function AIAgentsSection() {
                   setHasEntered(true);
                   setActiveIndex(idx);
                 }}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all duration-200 whitespace-nowrap ${activeIndex === idx
+                className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-semibold tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 ${activeIndex === idx
                     ? "bg-[#FF6B00] text-black font-bold shadow-md"
                     : isLight
                       ? "bg-white/80 text-gray-800 hover:bg-white border border-gray-300 shadow-sm"
@@ -752,7 +755,7 @@ export default function AIAgentsSection() {
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="relative w-full h-[470px] sm:h-[490px] md:h-[510px] flex items-center justify-center overflow-visible my-auto [perspective:1400px]"
+          className="relative w-full h-[230px] sm:h-[490px] md:h-[510px] flex items-center justify-center overflow-visible my-2 sm:my-auto [perspective:1400px]"
         >
           {CARDS_DATA.map((card, index) => {
             const motionStyle = getCardStyle(index);
@@ -826,68 +829,68 @@ export default function AIAgentsSection() {
               >
                 <div
                   onClick={() => !isCenter && setActiveIndex(index)}
-                  className={`w-[92vw] sm:w-[500px] md:w-[560px] lg:w-[640px] bg-white rounded-[28px] p-5 sm:p-6 md:p-7 border border-white/90 flex flex-col justify-between transition-all duration-300 ${isCenter
+                  className={`w-[86vw] max-w-[305px] sm:max-w-none sm:w-[500px] md:w-[560px] lg:w-[640px] bg-white rounded-xl sm:rounded-[28px] p-2.5 sm:p-6 md:p-7 border border-white/90 flex flex-col justify-between transition-all duration-300 ${isCenter
                       ? "shadow-[0_30px_70px_-15px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.9)] cursor-default"
                       : "shadow-[0_20px_40px_-15px_rgba(0,0,0,0.4)] cursor-pointer hover:opacity-85 hover:scale-[0.91]"
                     }`}
                 >
                   <div>
                     {/* Card Header: Category & Badge */}
-                    <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
-                      <div className="flex items-center gap-2.5">
+                    <div className="flex items-center justify-between gap-1.5 sm:gap-2 pb-1.5 sm:pb-3.5 border-b border-gray-100">
+                      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                         <div
-                          className={`w-8 h-8 rounded-xl ${card.accent.bg} border ${card.accent.border} flex items-center justify-center ${card.accent.text}`}
+                          className={`w-5 h-5 sm:w-8 sm:h-8 rounded-md sm:rounded-xl shrink-0 ${card.accent.bg} border ${card.accent.border} flex items-center justify-center ${card.accent.text}`}
                         >
-                          <IconComponent className="w-4 h-4" />
+                          <IconComponent className="w-3 h-3 sm:w-4 sm:h-4" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <span
-                            className={`text-[10px] font-bold tracking-widest uppercase block ${card.accent.text}`}
+                            className={`text-[7.5px] sm:text-[10px] font-bold tracking-widest uppercase block truncate ${card.accent.text}`}
                           >
                             {card.category}
                           </span>
-                          <h4 className="text-sm font-semibold text-gray-900 leading-tight">
+                          <h4 className="text-[10px] sm:text-sm font-semibold text-gray-900 leading-tight truncate">
                             {card.name}
                           </h4>
                         </div>
                       </div>
-                      <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-[8px] sm:text-[11px] font-medium text-emerald-600 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
+                        <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                         {card.badgeText}
                       </span>
                     </div>
 
                     {/* Title & Context Description */}
-                    <div className="mt-3.5 mb-3">
-                      <h3 className="text-base sm:text-lg font-bold text-gray-950 tracking-tight leading-snug mb-1.5">
+                    <div className="mt-1.5 mb-1 sm:mt-3.5 sm:mb-3">
+                      <h3 className="text-[11px] sm:text-lg font-bold text-gray-950 tracking-tight leading-snug mb-0.5 sm:mb-1.5">
                         {card.title}
                       </h3>
-                      <p className="text-gray-600 text-xs sm:text-[13px] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      <p className="text-gray-600 text-[9.5px] sm:text-[13px] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
                         {card.description}
                       </p>
                     </div>
 
-                    {/* High-Fidelity Mini-UI Widget Mockup */}
-                    <div className="my-2.5">
+                    {/* High-Fidelity Mini-UI Widget Mockup (hidden on mobile for compact card) */}
+                    <div className="hidden sm:block my-2.5">
                       {renderMockup(card.mockupType)}
                     </div>
                   </div>
 
                   {/* Key Highlights Checklist (Exact Highlights from User) */}
-                  <div className="pt-3 border-t border-gray-100">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1.5">
+                  <div className="pt-1.5 sm:pt-3 border-t border-gray-100">
+                    <span className="hidden sm:block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
                       Key Highlights
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
                       {card.highlights.map((highlight, hIdx) => (
                         <div
                           key={hIdx}
-                          className="flex items-start gap-1.5 bg-gray-50/80 p-2 rounded-xl border border-gray-100"
+                          className="flex items-center sm:items-start gap-1 sm:gap-1.5 bg-gray-50/80 px-1.5 py-0.5 sm:p-2 rounded-md sm:rounded-xl border border-gray-100"
                         >
                           <Check
-                            className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${card.accent.text}`}
+                            className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0 sm:mt-0.5 ${card.accent.text}`}
                           />
-                          <span className="text-[11px] font-medium text-gray-800 leading-snug line-clamp-2">
+                          <span className="text-[8.5px] sm:text-[11px] font-medium text-gray-800 leading-tight sm:leading-snug line-clamp-1 sm:line-clamp-2">
                             {highlight}
                           </span>
                         </div>
@@ -909,13 +912,13 @@ export default function AIAgentsSection() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous Agent Card"
-            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center text-gray-800 transition-all duration-200 border border-white/60"
+            className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center text-gray-800 transition-all duration-200 border border-white/60"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-800" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
           </button>
 
           {/* Dots Indicator for all 6 cards */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {CARDS_DATA.map((card, idx) => (
               <button
                 key={card.id}
@@ -926,10 +929,10 @@ export default function AIAgentsSection() {
                 }}
                 aria-label={`Go to ${card.title}`}
                 className={`transition-all duration-300 rounded-full ${activeIndex === idx
-                    ? "w-7 sm:w-8 h-2 sm:h-2.5 bg-[#FF6B00] shadow-[0_0_10px_#FF6B00]"
+                    ? "w-6 sm:w-8 h-1.5 sm:h-2.5 bg-[#FF6B00] shadow-[0_0_10px_#FF6B00]"
                     : isLight
-                      ? "w-2 sm:w-2.5 h-2 sm:h-2.5 bg-black/20 hover:bg-black/40"
-                      : "w-2 sm:w-2.5 h-2 sm:h-2.5 bg-white/25 hover:bg-white/50"
+                      ? "w-1.5 sm:w-2.5 h-1.5 sm:h-2.5 bg-black/20 hover:bg-black/40"
+                      : "w-1.5 sm:w-2.5 h-1.5 sm:h-2.5 bg-white/25 hover:bg-white/50"
                   }`}
               />
             ))}
@@ -940,22 +943,74 @@ export default function AIAgentsSection() {
             type="button"
             onClick={handleNext}
             aria-label="Next Agent Card"
-            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center text-gray-800 transition-all duration-200 border border-white/60"
+            className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center text-gray-800 transition-all duration-200 border border-white/60"
           >
-            <ChevronRight className="w-5 h-5 text-gray-800" />
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
           </button>
         </div>
       </div>
 
-      {/* Floating Dark Circular Chat Button at Bottom-Right */}
-      <div className="fixed bottom-6 right-6 z-40">
+      {/* Floating Expandable Contact Menu (Call + WhatsApp + Chat/Close) */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-2.5 sm:gap-3">
+        <AnimatePresence>
+          {chatMenuOpen && (
+            <>
+              {/* Call Button */}
+              <motion.a
+                key="fab-call"
+                href="tel:+918130787194"
+                aria-label="Call +91 8130787194"
+                title="Call +91 8130787194"
+                initial={{ opacity: 0, y: 20, scale: 0.5 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 20, scale: 0.5 }}
+                transition={{ duration: 0.2, delay: 0.05 }}
+                className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#0a0a0a] hover:bg-[#0b0b0b] text-white shadow-[0_6px_22px_rgba(0,136,255,0.45)] hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+              >
+                <Phone className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+              </motion.a>
+
+              {/* WhatsApp Button */}
+              <motion.a
+                key="fab-whatsapp"
+                href="https://wa.me/918130787194"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp +91 8130787194"
+                title="WhatsApp +91 8130787194"
+                initial={{ opacity: 0, y: 16, scale: 0.5 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.5 }}
+                transition={{ duration: 0.2 }}
+                className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#0c0c0c] hover:bg-[#0c0c0c] text-white shadow-[0_6px_22px_rgba(37,211,102,0.45)] hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+              >
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.078.984.297.156.5.234.578.359.078.125.078.734-.172 1.438z" />
+                </svg>
+              </motion.a>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* Main Chat / Close Toggle Button */}
         <button
           type="button"
-          aria-label="Open AI Agent Chat"
-          className="w-13 h-13 p-3.5 rounded-full bg-gray-950 text-white shadow-[0_8px_25px_rgba(0,0,0,0.35)] hover:bg-black hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center group"
+          onClick={() => setChatMenuOpen((prev) => !prev)}
+          aria-label={chatMenuOpen ? "Close Contact Options" : "Open Contact Options"}
+          className={`relative w-11 h-11 sm:w-13 sm:h-13 rounded-full text-white shadow-[0_8px_25px_rgba(0,0,0,0.35)] hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center group cursor-pointer ${
+            chatMenuOpen
+              ? "bg-[#090909] hover:bg-[#080808] shadow-[0_6px_22px_rgba(0,136,255,0.45)]"
+              : "bg-gray-950 hover:bg-black"
+          }`}
         >
-          <MessageSquare className="w-6 h-6 text-white group-hover:scale-105 transition-transform" />
-          <span className="absolute top-0 right-0 w-3 h-3 bg-[#FF6B00] border-2 border-white rounded-full" />
+          {chatMenuOpen ? (
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-white transition-transform duration-200" />
+          ) : (
+            <>
+              <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:scale-105 transition-transform" />
+              <span className="absolute top-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-[#FF6B00] border-2 border-white rounded-full" />
+            </>
+          )}
         </button>
       </div>
     </section>

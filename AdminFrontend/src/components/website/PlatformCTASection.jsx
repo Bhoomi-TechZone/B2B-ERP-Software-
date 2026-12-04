@@ -59,20 +59,20 @@ export default function PlatformCTASection({
           className="flex items-center justify-between gap-3 mb-3 sm:mb-5"
         >
           {/* Small icon on the left */}
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/75 backdrop-blur-md border border-white/80 shadow-[0_4px_16px_rgba(240,140,130,0.18)] flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-[#FF6B00]" />
+          <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white/75 backdrop-blur-md border border-white/80 shadow-[0_4px_16px_rgba(240,140,130,0.18)] flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF6B00]" />
           </div>
 
           {/* Horizontal dashed divider */}
-          <div className="flex-1 mx-3 sm:mx-8 border-b border-dashed border-gray-400/40" />
+          <div className="flex-1 mx-2 sm:mx-8 border-b border-dashed border-gray-400/40" />
 
           {/* Outlined CTA button on the right */}
           <button
             type="button"
-            className="group px-5 py-2.5 rounded-full border border-gray-900/15 bg-white/45 hover:bg-white/85 active:scale-95 text-gray-900 text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-200 shadow-sm flex items-center gap-1.5 shrink-0"
+            className="group px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full border border-gray-900/15 bg-white/45 hover:bg-white/85 active:scale-95 text-gray-900 text-[11px] sm:text-[13px] font-medium tracking-wide transition-all duration-200 shadow-sm flex items-center gap-1.5 shrink-0"
           >
             <span>Explore Platform</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-gray-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </motion.div>
 
@@ -85,40 +85,40 @@ export default function PlatformCTASection({
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
           className="max-w-[880px] mx-auto text-center space-y-5 sm:space-y-6"
         >
-          <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-[500] text-gray-950 tracking-[-0.03em] leading-[1.08]">
+          <h2 className="text-2xl sm:text-5xl lg:text-[56px] font-[500] text-gray-950 tracking-[-0.03em] leading-[1.1]">
             Automate your revenue & global workforce in one intelligent
             platform.
           </h2>
 
-          <p className="text-gray-700 text-sm sm:text-base md:text-[17px] font-normal leading-relaxed max-w-[620px] mx-auto">
+          <p className="text-gray-700 text-xs sm:text-base md:text-[17px] font-normal leading-relaxed max-w-[620px] mx-auto">
             Join thousands of fast-growing teams identifying high-intent
             accounts, automating hiring pipelines, and running audit-ready
             global payroll with Senti.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 pt-2 sm:pt-4">
             <button
               type="button"
               onClick={() =>
                 onOpenRegister ? onOpenRegister("starter") : null
               }
-              className="group relative inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gray-950 hover:bg-black active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_4px_25px_rgba(0,0,0,0.25)] hover:shadow-[0_4px_35px_rgba(0,0,0,0.35)] transition-all duration-300"
+              className="group relative inline-flex items-center justify-center px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full bg-gray-950 hover:bg-black active:scale-95 text-white font-semibold text-xs sm:text-sm tracking-wide shadow-[0_4px_25px_rgba(0,0,0,0.25)] hover:shadow-[0_4px_35px_rgba(0,0,0,0.35)] transition-all duration-300"
             >
               <span>GET STARTED TODAY</span>
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1.5 sm:ml-2 group-hover:translate-x-1 transition-transform" />
             </button>
 
             <button
               type="button"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gray-900/20 hover:border-gray-900/40 bg-white/40 hover:bg-white/70 active:scale-95 text-gray-950 font-medium text-sm tracking-wide transition-all duration-200"
+              className="inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full border border-gray-900/20 hover:border-gray-900/40 bg-white/40 hover:bg-white/70 active:scale-95 text-gray-950 font-medium text-xs sm:text-sm tracking-wide transition-all duration-200"
             >
               <span>Talk to Sales</span>
             </button>
           </div>
 
           {/* Key Assurance Badges */}
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-gray-800 font-medium">
+          <div className="pt-4 sm:pt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs text-gray-800 font-medium">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               <span>14-day free trial</span>
