@@ -218,20 +218,6 @@ export default function RegisterWizard({
     return () => clearInterval(timer);
   }, [resendCooldown]);
 
-  // Automatic redirection to home page upon Step 3 registration completion
-  useEffect(() => {
-    if (currentStep === 3) {
-      if (redirectCountdown <= 0) {
-        navigate('/');
-        return;
-      }
-      const timer = setInterval(() => {
-        setRedirectCountdown((prev) => prev - 1);
-      }, 1000);
-      return () => clearInterval(timer);
-    }
-  }, [currentStep, redirectCountdown, navigate]);
-
   // Country calling code searchable dropdown state
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState(false);
   const [countrySearchQuery, setCountrySearchQuery] = useState("");
@@ -347,7 +333,14 @@ export default function RegisterWizard({
         terms_accepted: termsAgreed,
       });
 
-      // Save Step 1 completion in localStorage so returning users always land on Step 2
+      if (result?.status === "pending_verification_resent") {
+        localStorage.removeItem("registration_step1");
+        localStorage.setItem("last_registered_email", workEmail.trim().toLowerCase());
+        setCurrentStep(3);
+        return;
+      }
+
+      // Save Step 1 completion in localStorage so returning users can resume Step 2
       localStorage.setItem("registration_step1", JSON.stringify({
         completed: true,
         firstName: firstName.trim(),
@@ -357,12 +350,6 @@ export default function RegisterWizard({
         selectedCountryCode: selectedCountry.code,
         termsAgreed: termsAgreed,
       }));
-
-      if (result?.status === "pending_verification_resent") {
-        localStorage.setItem("last_registered_email", workEmail.trim().toLowerCase());
-        setCurrentStep(3);
-        return;
-      }
 
       setCurrentStep(2);
     } catch (err) {
@@ -1380,12 +1367,8 @@ export default function RegisterWizard({
                 </p>
               )}
 
-              {/* Automatic Redirection to Home Page */}
+              {/* Step 3 Action Buttons */}
               <div className="pt-2 space-y-2">
-                <p className="text-xs text-gray-400">
-                  Redirecting to home page in{" "}
-                  <span className="text-[#FF6B00] font-bold">{redirectCountdown}s</span>...
-                </p>
                 <button
                   type="button"
                   onClick={() => navigate('/')}

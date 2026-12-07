@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from typing import Optional, Any, Dict
 import logging
+import os
 from uuid import UUID
 
 from Services.onboarding_service import OnboardingService
@@ -480,6 +481,8 @@ async def update_onboarding_progress(
                 }
             }
     
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -564,22 +567,39 @@ async def resend_invitation(
         )
         
         # Send email
-        frontend_url = (os.getenv("FRONTEND_URL") or "http://localhost:5679").strip().rstrip('/')
+        from Utility.email_service import send_invitation_email, resolve_frontend_url_from_request
+        from Models.tenant_user import Tenant
+
+        frontend_url = (
+            resolve_frontend_url_from_request(request)
+            or (os.getenv("FRONTEND_URL") or "http://localhost:5679").strip().rstrip('/')
+        )
         invite_url = f"{frontend_url}/accept-invite?token={plain_token}"
-        
-        from Utility.email_service import send_invitation_email
+
+        tenant = await Tenant.find_one(Tenant.id == invitation.tenant_id)
+        company_name = tenant.name if tenant else "the platform"
+        invited_by_name = f"{current_user.get('first_name', '')} {current_user.get('last_name', '')}".strip() or "Team"
+
         email_sent = send_invitation_email(
             to_email=invitation.email,
             invitation_url=invite_url,
-            invited_by_name=f"{current_user.get('first_name', '')} {current_user.get('last_name', '')}".strip(),
+            invited_by_name=invited_by_name,
             role=invitation.role,  # Already a string, no need for .value
-            company_name='the platform'
+            company_name=company_name
         )
+
+        if not email_sent:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Invitation updated, but failed to send invitation email"
+            )
         
         return {
             "message": f"Invitation resent to {invitation.email}",
             "email_sent": email_sent
         }
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

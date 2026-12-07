@@ -70,11 +70,19 @@ def get_current_email_config() -> Dict[str, Any]:
         or "noreply@workmatrix.com"
     )
 
-    frontend_url = (
-        _cached_email_settings.get("frontend_url")
-        or os.getenv("FRONTEND_URL")
-        or "http://localhost:5679"
-    ).strip().rstrip("/")
+    app_env = os.getenv("APP_ENV", "development").strip().lower()
+    if app_env in ("development", "dev", "local"):
+        frontend_url = (
+            os.getenv("FRONTEND_URL")
+            or _cached_email_settings.get("frontend_url")
+            or "http://localhost:5679"
+        ).strip().rstrip("/")
+    else:
+        frontend_url = (
+            _cached_email_settings.get("frontend_url")
+            or os.getenv("FRONTEND_URL")
+            or "http://localhost:5679"
+        ).strip().rstrip("/")
 
     return {
         "host": host,
@@ -85,6 +93,37 @@ def get_current_email_config() -> Dict[str, Any]:
         "sender": sender,
         "frontend_url": frontend_url
     }
+
+
+def resolve_frontend_url_from_request(request) -> Optional[str]:
+    """Resolve frontend base URL from request Origin/Referer if whitelisted."""
+    if not request:
+        return None
+    try:
+        from urllib.parse import urlparse
+        raw = request.headers.get("origin") or request.headers.get("referer") or ""
+        if not raw:
+            return None
+        parsed = urlparse(raw)
+        if not parsed.scheme or not parsed.netloc:
+            return None
+        origin = f"{parsed.scheme}://{parsed.netloc}".rstrip("/")
+
+        allowed_raw = os.getenv(
+            "ALLOWED_ORIGINS",
+            "http://localhost:5679,http://127.0.0.1:5679,https://hrmsb2b.btplsoft.com"
+        )
+        allowed = {o.strip().rstrip("/") for o in allowed_raw.split(",") if o.strip() and o.strip() != "*"}
+        allowed.update({
+            "http://localhost:5679",
+            "http://127.0.0.1:5679",
+            "https://hrmsb2b.btplsoft.com",
+        })
+        if origin in allowed:
+            return origin
+    except Exception:
+        pass
+    return None
 
 def get_email_config() -> Tuple[str, int, str, str, bool]:
     """Legacy helper maintained for backward compatibility"""
@@ -227,15 +266,16 @@ class EmailService:
         to_email: str,
         verification_token: str,
         first_name: str = "User",
-        company_name: str = "Your Company"
+        company_name: str = "Your Company",
+        frontend_url: Optional[str] = None
     ) -> bool:
         """
         Send email verification email with high inbox deliverability.
         """
         try:
             cfg = get_current_email_config()
-            frontend_url = cfg.get("frontend_url", "http://localhost:5679").rstrip("/")
-            verification_url = f"{frontend_url}/auth/verify-email?token={verification_token}&op=verify&ref=email"
+            base_frontend_url = (frontend_url or cfg.get("frontend_url", "http://localhost:5679")).rstrip("/")
+            verification_url = f"{base_frontend_url}/auth/verify-email?token={verification_token}&op=verify&ref=email"
             
             logger.info(f"Verification link generated for {to_email}: {verification_url}")
             print(f"🔗 [EMAIL VERIFICATION LINK] {to_email} -> {verification_url}")
@@ -280,7 +320,7 @@ class EmailService:
                             <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 28px 0;">
                                 <tr>
                                     <td align="center">
-                                        <a href="{verification_url}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #000000; font-size: 15px; font-weight: 800; text-decoration: none; padding: 15px 42px; border-radius: 12px; box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4); text-transform: uppercase; letter-spacing: 0.5px;">
+                                        <a href="{verification_url}" target="_blank" style="display: inline-block; background-color: #FF6B00; background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #000000; font-size: 15px; font-weight: 800; text-decoration: none; padding: 15px 42px; border-radius: 12px; box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4); text-transform: uppercase; letter-spacing: 0.5px;">
                                             Verify & Activate Account →
                                         </a>
                                     </td>
@@ -290,8 +330,8 @@ class EmailService:
                             <p style="margin: 0 0 10px; font-size: 12px; color: #9ca3af;">
                                 Or copy and paste this secure link directly into your browser:
                             </p>
-                            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px; font-size: 11px; word-break: break-all; color: #FF7900; font-family: monospace;">
-                                {verification_url}
+                            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px; font-size: 11px; word-break: break-all; font-family: monospace;">
+                                <a href="{verification_url}" target="_blank" style="color: #FF7900; text-decoration: underline;">{verification_url}</a>
                             </div>
 
                             <p style="margin: 25px 0 0; font-size: 12px; line-height: 1.5; color: #9ca3af; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 18px;">
@@ -379,15 +419,16 @@ SOC-2 Type II Certified | End-to-End Encrypted
     def send_password_reset_email(
         to_email: str,
         token: str,
-        first_name: str = "User"
+        first_name: str = "User",
+        frontend_url: Optional[str] = None
     ) -> bool:
         """
         Send password reset email with secure token link
         """
         try:
             cfg = get_current_email_config()
-            frontend_url = cfg.get("frontend_url", "http://localhost:5679")
-            reset_url = f"{frontend_url.rstrip('/')}/reset-password?token={token}"
+            base_frontend_url = (frontend_url or cfg.get("frontend_url", "http://localhost:5679")).rstrip("/")
+            reset_url = f"{base_frontend_url}/auth/reset-password?token={token}"
             print(f"🔗 [PASSWORD RESET LINK] {to_email} -> {reset_url}")
 
             subject = "Reset Your WorkMatrix Password"
@@ -676,9 +717,9 @@ SOC-2 Type II Certified | End-to-End Encrypted
 
 
 # Convenience functions maintaining exact backward compatibility
-def send_verification_email(to_email: str, token: str, first_name: str = "User", company_name: str = "Company") -> bool:
+def send_verification_email(to_email: str, token: str, first_name: str = "User", company_name: str = "Company", frontend_url: Optional[str] = None) -> bool:
     """Send verification email (convenience function)"""
-    return EmailService.send_verification_email(to_email, token, first_name, company_name)
+    return EmailService.send_verification_email(to_email, token, first_name, company_name, frontend_url)
 
 
 def send_welcome_email(to_email: str, first_name: str = "User", company_name: str = "Company") -> bool:
@@ -780,6 +821,6 @@ def send_invitation_email(
         return False
 
 
-def send_password_reset_email(to_email: str, token: str, first_name: str = "User") -> bool:
-    return EmailService.send_password_reset_email(to_email, token, first_name)
+def send_password_reset_email(to_email: str, token: str, first_name: str = "User", frontend_url: Optional[str] = None) -> bool:
+    return EmailService.send_password_reset_email(to_email, token, first_name, frontend_url)
 

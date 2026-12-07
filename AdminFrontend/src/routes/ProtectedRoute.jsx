@@ -23,7 +23,7 @@ function isRouteAllowed(pathname, role, activeModules = {}, userModules = null) 
   const isTenantModuleActive = (mod) => {
     if (!mod) return true;
     const coreModules = [
-      'administration', 'settings', 'employees', 'reports', 'tickets', 'compliance',
+      'administration', 'settings', 'employees', 'departments', 'reports', 'tickets', 'compliance',
       'dashboard_employee', 'my_profile', 'my_payroll', 'my_documents', 'my_settings', 'my_help_desk', 'announcements', 'leave_employee', 'attendance_employee', 'projects_employee'
     ];
     if (coreModules.includes(mod)) return true;
@@ -46,7 +46,10 @@ function isRouteAllowed(pathname, role, activeModules = {}, userModules = null) 
     let hasExplicitConfig = false;
     
     // Check admin module permission
-    const adminConfig = userModules[routeReq.module];
+    let adminConfig = userModules[routeReq.module];
+    if (adminConfig === undefined && (routeReq.module === 'departments' || routeReq.module === 'employees')) {
+      adminConfig = userModules['employees'];
+    }
     if (adminConfig !== undefined) {
       hasExplicitConfig = true;
       hasAccess = hasAccess || adminConfig.read === true || adminConfig.write === true;

@@ -17,7 +17,7 @@ from Schema.invitation import (
 from Schema.tenant_user import UserResponse, TenantResponse
 from Utility.auth_helpers import extract_ip_address, get_current_user
 from Utility.rate_limiter import limiter
-from Utility.email_service import send_invitation_email
+from Utility.email_service import send_invitation_email, resolve_frontend_url_from_request
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -92,7 +92,10 @@ async def invite_employee(
             inviter = await User.find_one(User.id == current_user["sub"])
             
             # Build invitation URL
-            frontend_url = (os.getenv("FRONTEND_URL") or "http://localhost:5679").strip().rstrip('/')
+            frontend_url = (
+                resolve_frontend_url_from_request(request)
+                or (os.getenv("FRONTEND_URL") or "http://localhost:5679").strip().rstrip('/')
+            )
             invitation_url = f"{frontend_url}/accept-invite?token={plain_token}"
             
             # Send email

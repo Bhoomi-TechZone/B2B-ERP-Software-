@@ -391,10 +391,12 @@ class EmployeeInvitationService:
         
         if existing_invitation:
             # Update invitation with new token and expiry
-            existing_invitation.token_hash = hashlib.sha256(secrets.token_urlsafe(32).encode()).hexdigest()
+            plain_token = secrets.token_urlsafe(32)
+            existing_invitation.token_hash = hashlib.sha256(plain_token.encode()).hexdigest()
             existing_invitation.expires_at = datetime.utcnow() + timedelta(days=7)
             existing_invitation.updated_at = datetime.utcnow()
             await existing_invitation.save()
+            existing_invitation.token = plain_token
             
             # Send invitation email
             try:
@@ -457,8 +459,8 @@ class EmployeeInvitationService:
                 "employee_name": f"{employee.first_name} {employee.last_name}",
                 "company_name": tenant.name,
                 "employee_number": employee.employee_number,
-                "invitation_token": invitation.token,
-                "invitation_url": f"{self._get_frontend_url()}/accept-invitation/{invitation.token}",
+                "invitation_token": getattr(invitation, "token", ""),
+                "invitation_url": f"{self._get_frontend_url()}/accept-invite?token={getattr(invitation, 'token', '')}",
                 "expires_at": invitation.expires_at.strftime("%B %d, %Y at %I:%M %p"),
                 "support_email": "support@company.com"  # Configure this
             }

@@ -45,6 +45,16 @@ const employeeService = {
   },
 
   /**
+   * Activate an inactive/terminated employee
+   * PUT /api/employees/{employeeId}
+   */
+  async activateEmployee(employeeId) {
+    return apiClient.put(`${API_BASE_URL}/employees/${employeeId}`, {
+      employment_status: 'active',
+    })
+  },
+
+  /**
    * Update the linked login user's role for an employee
    * PATCH /api/users/employees/{employeeId}/role
    */
