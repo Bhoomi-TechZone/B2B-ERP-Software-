@@ -345,6 +345,9 @@ class EmployeeService:
         update_data = employee_data.dict(exclude_unset=True)
         for field, value in update_data.items():
             setattr(employee, field, value)
+
+        if employee.employment_status == EmploymentStatus.ACTIVE:
+            employee.termination_date = None
         
         employee.updated_by = updated_by
         employee.updated_at = datetime.utcnow()

@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, memo } from 'react'
+import { useState, useEffect, useCallback, useRef, memo } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import {
   Building2, Plus, Search, MoreVertical, Edit2, Trash2, Users,
@@ -182,48 +183,67 @@ DepartmentModal.displayName = 'DepartmentModal'
 // ─── Action Menu ──────────────────────────────────────────────────────────
 const ActionMenu = memo(({ department, onEdit, onDelete }) => {
   const [open, setOpen] = useState(false)
+  const [menuPos, setMenuPos] = useState({ top: 0, right: 0 })
+  const btnRef = useRef(null)
+
+  const handleToggle = () => {
+    if (!open && btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect()
+      const spaceBelow = window.innerHeight - rect.bottom
+      const menuHeight = 96
+      const top = spaceBelow < menuHeight ? rect.top - menuHeight - 4 : rect.bottom + 4
+      const right = window.innerWidth - rect.right
+      setMenuPos({ top, right })
+    }
+    setOpen(p => !p)
+  }
 
   return (
-    <div className="relative">
+    <div className="relative inline-block">
       <button
-        onClick={() => setOpen(p => !p)}
+        ref={btnRef}
+        onClick={handleToggle}
         className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
       >
         <MoreVertical className="h-4 w-4" />
       </button>
-      <AnimatePresence>
-        {open && (
-          <>
-            <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -4 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -4 }}
-              className="absolute right-0 z-20 mt-1 w-48 rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
-            >
-              <button
-                onClick={() => {
-                  onEdit(department)
-                  setOpen(false)
-                }}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {open && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                style={{ top: menuPos.top, right: menuPos.right }}
+                className="fixed z-50 w-48 rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
               >
-                <Edit2 className="h-4 w-4 text-blue-500" /> Edit Department
-              </button>
-              <div className="my-1 border-t border-slate-100" />
-              <button
-                onClick={() => {
-                  onDelete(department)
-                  setOpen(false)
-                }}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
-              >
-                <Trash2 className="h-4 w-4" /> Delete
-              </button>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                <button
+                  onClick={() => {
+                    onEdit(department)
+                    setOpen(false)
+                  }}
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                >
+                  <Edit2 className="h-4 w-4 text-blue-500" /> Edit Department
+                </button>
+                <div className="my-1 border-t border-slate-100" />
+                <button
+                  onClick={() => {
+                    onDelete(department)
+                    setOpen(false)
+                  }}
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+                >
+                  <Trash2 className="h-4 w-4" /> Delete
+                </button>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div>
   )
 })

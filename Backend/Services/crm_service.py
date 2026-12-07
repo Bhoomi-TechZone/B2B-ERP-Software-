@@ -116,6 +116,7 @@ class CrmService:
                 lead_id=lead.id,
                 name=f"{lead.company_name} - HRMS Deal",
                 stage=OpportunityStage.qualified,
+                deal_value=lead.deal_value if lead.deal_value is not None else (lead.estimated_value or 0.0),
                 headcount_estimate=data.estimated_headcount,
                 assigned_to=lead.assigned_to or user_id,
                 probability_pct=20
@@ -145,6 +146,8 @@ class CrmService:
         opp.demo_duration = data.demo_duration
         opp.demo_meeting_link = data.demo_meeting_link
         opp.demo_focus_areas = data.demo_focus_areas
+        opp.demo_prospect_attendees = [{"name": a.name, "email": a.email} for a in data.prospect_attendees]
+        opp.demo_internal_attendees = data.internal_attendees
         opp.stage = OpportunityStage.demo_scheduled
         opp.probability_pct = 40
         
@@ -239,8 +242,16 @@ class CrmService:
         if not opp:
             raise ValueError("Opportunity not found")
             
-        opp.contract_signed_date = data.contract_signed_date
-        opp.go_live_date = data.go_live_date
+        opp.contract_signed_date = (
+            datetime(data.contract_signed_date.year, data.contract_signed_date.month, data.contract_signed_date.day)
+            if data.contract_signed_date and not isinstance(data.contract_signed_date, datetime)
+            else data.contract_signed_date
+        )
+        opp.go_live_date = (
+            datetime(data.go_live_date.year, data.go_live_date.month, data.go_live_date.day)
+            if data.go_live_date and not isinstance(data.go_live_date, datetime)
+            else data.go_live_date
+        )
         opp.assigned_csm = data.assigned_csm
         opp.won_reason = data.won_reason
         opp.stage = OpportunityStage.won
@@ -257,6 +268,15 @@ class CrmService:
         if data.auto_provision_tenant and lead:
             # Mock tenant auto provisioning
             tenant_slug = RegistrationService._generate_tenant_slug(lead.company_name)
+            valid_sizes = {"1_10", "11_50", "51_200", "201_500", "501_1000", "1000_plus"}
+            normalized_size = (
+                lead.company_size.strip().replace("-", "_").replace("+", "_plus")
+                if isinstance(lead.company_size, str)
+                else None
+            )
+            if normalized_size not in valid_sizes:
+                normalized_size = None
+
             tenant = Tenant(
                 name=lead.company_name,
                 slug=tenant_slug,
@@ -265,8 +285,8 @@ class CrmService:
                 plan_id=opp.plan_id,
                 primary_region="US",
                 primary_currency="USD",
-                billing_cycle="yearly",
-                company_size=lead.company_size,
+                billing_cycle="annual",
+                company_size=normalized_size,
                 industry=lead.industry
             )
             await tenant.insert()
@@ -286,7 +306,11 @@ class CrmService:
         opp.lost_reason = data.lost_reason
         opp.competitor_chosen = data.competitor_chosen
         opp.lost_notes = data.lost_notes
-        opp.reengage_date = data.reengage_date
+        opp.reengage_date = (
+            datetime(data.reengage_date.year, data.reengage_date.month, data.reengage_date.day)
+            if data.reengage_date and not isinstance(data.reengage_date, datetime)
+            else data.reengage_date
+        )
         opp.stage = OpportunityStage.lost
         opp.probability_pct = 0
         opp.updated_at = datetime.utcnow()

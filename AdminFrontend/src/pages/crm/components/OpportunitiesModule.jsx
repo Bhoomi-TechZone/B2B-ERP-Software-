@@ -58,8 +58,10 @@ const normalizeOpportunity = (item) => {
   if (lead.priority === 'hot') priority = 'high'
   else if (lead.priority === 'cold') priority = 'low'
   
+  const resolvedValue = opp.deal_value || opp.final_price || lead.deal_value || lead.estimated_value || 0
+
   const bant = {
-    budget: { confirmed: lead.budget_confirmed || false, value: opp.deal_value || 0, authority: lead.budget_notes || 'N/A' },
+    budget: { confirmed: lead.budget_confirmed || false, value: resolvedValue, authority: lead.budget_notes || 'N/A' },
     authority: { hasDecisionMaker: lead.authority_confirmed || false, decisionMaker: lead.authority_notes || 'N/A', meetingScheduled: !!opp.demo_date },
     need: { identified: (lead.pain_points || []).length > 0, painPoints: lead.pain_points || [] },
     timeline: { defined: !!lead.timeline, expectedDate: opp.close_date || new Date().toISOString(), urgency: lead.timeline || 'medium' }
@@ -75,7 +77,7 @@ const normalizeOpportunity = (item) => {
     email: lead.email || '',
     phone: lead.phone || 'N/A',
     location: lead.region || 'N/A',
-    value: opp.deal_value || 0,
+    value: resolvedValue,
     probability: opp.probability_pct || 0,
     daysInStage,
     source: lead.source || 'manual',
@@ -841,9 +843,15 @@ const OpportunitiesModule = () => {
                         )}
                         {selectedOpportunity.rawStage === 'proposal_sent' && (
                           <button
-                            onClick={() => {
-                              setProposalFormData(prev => ({ ...prev }))
-                              setShowProposalModal(true)
+                            onClick={async () => {
+                              try {
+                                await crmService.updateOpportunityStage(selectedOpportunity.id, 'negotiation')
+                                setSelectedOpportunity(prev => prev ? { ...prev, rawStage: 'negotiation', category: 'negotiation' } : prev)
+                                await fetchData()
+                              } catch (err) {
+                                console.error('Error moving to negotiation:', err)
+                                alert(err.message || 'Failed to move to negotiation')
+                              }
                             }}
                             className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition"
                           >

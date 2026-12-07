@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, XCircle, RefreshCw, ArrowRight, Sun, Moon } from 'lucide-react';
@@ -64,8 +64,11 @@ export default function VerifyEmailPage() {
   const [cooldown, setCooldown] = useState(0);
   const [isResending, setIsResending] = useState(false);
   const [resendMessage, setResendMessage] = useState('');
+  const hasAttemptedRef = useRef(false);
 
   const verifyEmail = useCallback(async () => {
+    if (hasAttemptedRef.current) return;
+    hasAttemptedRef.current = true;
     if (!token) {
       setStatus('invalid');
       return;
@@ -91,7 +94,7 @@ export default function VerifyEmailPage() {
         }
 
         login(ROLE_IDS.SUPER_ADMIN, {
-          email: email || result.email || 'admin@company.com',
+          email: email || result.user?.email || result.email || 'admin@company.com',
           token: accessToken,
           tenant: result.tenant,
         });

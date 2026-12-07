@@ -17,6 +17,14 @@ import CareersPage from './pages/public/CareersPage'
 import { buildSignInUrl, buildRegisterUrl, buildRecoveryUrl, buildOnboardingUrl } from './utils/authSession'
 
 /**
+ * Preserves incoming query parameters (like ?token=...) when redirecting legacy auth links.
+ */
+function PreserveQueryNavigate({ to, fallbackSearch = '' }) {
+  const { search } = useLocation()
+  return <Navigate to={`${to}${search || fallbackSearch}`} replace />
+}
+
+/**
  * HashInterceptor:
  * Catches legacy / bookmark hash routes like #register, #signin, #signup, #login
  * and redirects immediately to Canonical Secure Professional URLs.
@@ -231,13 +239,13 @@ function App() {
         <Route path="/auth/forgot-password/overview" element={<Navigate to={buildRecoveryUrl({ ref: 'legacy' })} replace />} />
         <Route path="/registration" element={<Navigate to={buildRegisterUrl({ ref: 'legacy' })} replace />} />
         <Route path="/auth/register/overview" element={<Navigate to={buildRegisterUrl({ ref: 'legacy' })} replace />} />
-        <Route path="/verify-email" element={<Navigate to="/auth/verify-email?op=verify&ref=legacy" replace />} />
-        <Route path="/auth/verify-email/overview" element={<Navigate to="/auth/verify-email?op=verify&ref=legacy" replace />} />
-        <Route path="/reset-password" element={<Navigate to="/auth/reset-password?op=reset&ref=legacy" replace />} />
-        <Route path="/auth/reset-password/overview" element={<Navigate to="/auth/reset-password?op=reset&ref=legacy" replace />} />
-        <Route path="/invite/accept" element={<Navigate to="/auth/invite/accept?op=accept&ref=legacy" replace />} />
-        <Route path="/accept-invite" element={<Navigate to="/auth/invite/accept?op=accept&ref=legacy" replace />} />
-        <Route path="/auth/invite/accept/overview" element={<Navigate to="/auth/invite/accept?op=accept&ref=legacy" replace />} />
+        <Route path="/verify-email" element={<PreserveQueryNavigate to="/auth/verify-email" fallbackSearch="?op=verify&ref=legacy" />} />
+        <Route path="/auth/verify-email/overview" element={<PreserveQueryNavigate to="/auth/verify-email" fallbackSearch="?op=verify&ref=legacy" />} />
+        <Route path="/reset-password" element={<PreserveQueryNavigate to="/auth/reset-password" fallbackSearch="?op=reset&ref=legacy" />} />
+        <Route path="/auth/reset-password/overview" element={<PreserveQueryNavigate to="/auth/reset-password" fallbackSearch="?op=reset&ref=legacy" />} />
+        <Route path="/invite/accept" element={<PreserveQueryNavigate to="/auth/invite/accept" fallbackSearch="?op=accept&ref=legacy" />} />
+        <Route path="/accept-invite" element={<PreserveQueryNavigate to="/auth/invite/accept" fallbackSearch="?op=accept&ref=legacy" />} />
+        <Route path="/auth/invite/accept/overview" element={<PreserveQueryNavigate to="/auth/invite/accept" fallbackSearch="?op=accept&ref=legacy" />} />
 
         <Route path="/onboarding/workspace-setup" element={<ErrorBoundary><OnboardingPage /></ErrorBoundary>} />
         <Route path="/onboarding" element={<Navigate to={buildOnboardingUrl({ ref: 'direct' })} replace />} />

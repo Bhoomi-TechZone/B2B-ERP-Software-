@@ -16,19 +16,19 @@ const CRMPage = () => {
     }
 
     // Main CRM sections
-    if (path === '/crm/opportunities') {
+    if (path.startsWith('/crm/opportunities')) {
       return <OpportunitiesModule />
     }
 
-    if (path === '/crm/deals') {
+    if (path.startsWith('/crm/deals')) {
       return <DealsModule />
     }
 
-    if (path === '/crm/clients') {
+    if (path.startsWith('/crm/clients')) {
       return <ClientsModule />
     }
 
-    if (path === '/crm/demo-schedule') {
+    if (path.startsWith('/crm/demo-schedule')) {
       return <DemoSchedule />
     }
 

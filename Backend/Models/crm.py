@@ -148,6 +148,8 @@ class CrmOpportunity(Document):
     demo_duration: Optional[int] = None # minutes
     demo_meeting_link: Optional[str] = None
     demo_focus_areas: List[str] = Field(default_factory=list)
+    demo_prospect_attendees: List[Dict[str, Any]] = Field(default_factory=list)
+    demo_internal_attendees: List[UUID] = Field(default_factory=list)
     demo_notes: Optional[str] = None
     demo_outcome: Optional[str] = None
     

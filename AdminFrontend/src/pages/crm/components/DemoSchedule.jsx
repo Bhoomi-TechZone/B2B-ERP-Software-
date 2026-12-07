@@ -5,6 +5,7 @@ import {
   Activity, Save, Plus, Trash2, Video, CheckCircle, AlertCircle, Loader 
 } from 'lucide-react';
 import crmService from '../../../services/crmService';
+import employeeService from '../../../services/employeeService';
 
 const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
   const { opportunityId: routeOppId } = useParams();
@@ -38,6 +39,8 @@ const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
   const [tempOppId, setTempOppId] = useState('');
   const [allOpportunities, setAllOpportunities] = useState([]);
   const [selectedOppId, setSelectedOppId] = useState('');
+  const [employeeOptions, setEmployeeOptions] = useState([]);
+  const [loadingEmployees, setLoadingEmployees] = useState(false);
 
   // Use opportunityId from any source (props, route, or query params)
   const activeOppId = selectedOppId || opportunityId;
@@ -49,6 +52,49 @@ const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
     // Fetch all opportunities for the dropdown
     fetchAllOpportunities();
   }, [activeOppId]);
+
+  useEffect(() => {
+    fetchInternalEmployees();
+  }, []);
+
+  const fetchInternalEmployees = async () => {
+    setLoadingEmployees(true);
+    try {
+      const res = await employeeService.getEmployees(1, 100);
+      const list = Array.isArray(res) ? res : (res?.employees || res?.data || res?.items || []);
+      const mapped = list
+        .filter(e => (e.employment_status || '').toLowerCase() !== 'terminated')
+        .map(e => {
+          const fullName = `${e.first_name || ''} ${e.last_name || ''}`.trim() || e.email_work || 'Employee';
+          const roleLabel = e.job_title || e.department_name || e.email_work || 'Employee';
+          return { id: e.id, label: `${fullName} (${roleLabel})` };
+        });
+
+      if (mapped.length > 0) {
+        setEmployeeOptions(mapped);
+        setLoadingEmployees(false);
+        return;
+      }
+    } catch (err) {
+      console.warn('Could not load employees for internal attendees, trying sales agents:', err);
+    }
+
+    try {
+      const agents = await crmService.getSalesAgents();
+      const agentList = Array.isArray(agents) ? agents : (agents?.agents || agents?.data || []);
+      setEmployeeOptions(
+        agentList.map(a => ({
+          id: a.id,
+          label: `${a.name || `${a.first_name || ''} ${a.last_name || ''}`.trim() || a.email} (${a.role || 'Sales'})`
+        }))
+      );
+    } catch (err) {
+      console.error('Error fetching internal attendees:', err);
+      setEmployeeOptions([]);
+    } finally {
+      setLoadingEmployees(false);
+    }
+  };
 
   const fetchAllOpportunities = async () => {
     try {
@@ -68,12 +114,6 @@ const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
 
   const focusAreaOptions = [
     'Payroll', 'Leave', 'Attendance', 'Recruitment', 'Reports', 'Compliance'
-  ];
-
-  const employeeOptions = [
-    'Sarah Smith (Solutions Engineer)', 
-    'Mike Johnson (Sales Executive)', 
-    'David Chen (Product Manager)'
   ];
 
   const handleInputChange = (field, value) => {
@@ -170,6 +210,7 @@ const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
         demo_duration: parseInt(formData.duration),
         demo_meeting_link: formData.meetingLink,
         demo_focus_areas: formData.focusAreas,
+        prospect_attendees: formData.prospectAttendees,
         internal_attendees: formData.internalAttendees
       };
 
@@ -531,19 +572,25 @@ const DemoSchedule = ({ opportunityId: propOppId } = {}) => {
               {/* Internal Attendees */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-gray-700">Internal Attendees (Optional)</label>
-                <div className="flex flex-col gap-2">
-                  {employeeOptions.map(emp => (
-                    <label key={emp} className="flex items-center gap-3 p-2 border border-gray-100 rounded-lg hover:bg-gray-50 cursor-pointer">
-                      <input 
-                        type="checkbox"
-                        checked={formData.internalAttendees.includes(emp)}
-                        onChange={() => toggleInternalAttendee(emp)}
-                        className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">{emp}</span>
-                    </label>
-                  ))}
-                </div>
+                {loadingEmployees ? (
+                  <p className="text-sm text-gray-500">Loading employees...</p>
+                ) : employeeOptions.length === 0 ? (
+                  <p className="text-sm text-gray-500">No active employees found.</p>
+                ) : (
+                  <div className="flex flex-col gap-2 max-h-48 overflow-y-auto">
+                    {employeeOptions.map(emp => (
+                      <label key={emp.id} className="flex items-center gap-3 p-2 border border-gray-100 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <input 
+                          type="checkbox"
+                          checked={formData.internalAttendees.includes(emp.id)}
+                          onChange={() => toggleInternalAttendee(emp.id)}
+                          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        />
+                        <span className="text-sm text-gray-700">{emp.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

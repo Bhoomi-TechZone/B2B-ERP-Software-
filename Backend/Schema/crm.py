@@ -92,11 +92,16 @@ class LeadQualifyRequest(BaseModel):
     required_regions: List[str] = Field(default_factory=list)
     current_solution: Optional[str] = None
 
+class ProspectAttendeeItem(BaseModel):
+    name: str
+    email: str
+
 class DemoScheduleRequest(BaseModel):
     demo_type: str
     demo_date: datetime
     demo_duration: int
     demo_meeting_link: str
+    prospect_attendees: List[ProspectAttendeeItem] = Field(default_factory=list)
     internal_attendees: List[UUID] = Field(default_factory=list)
     demo_focus_areas: List[str] = Field(default_factory=list)
 

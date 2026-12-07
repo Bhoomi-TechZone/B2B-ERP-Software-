@@ -2,7 +2,7 @@ import { useState, useCallback, memo, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, Pencil, UserMinus, Mail, Phone, MapPin, Calendar,
+  ArrowLeft, Pencil, UserMinus, UserCheck, Mail, Phone, MapPin, Calendar,
   Briefcase, Users, Banknote, FileText, Clock, MessageSquare,
   Download, Plus, CheckCircle2, XCircle, Clock3, ChevronRight,
   Building2, User, Shield, Upload, X, Eye,
@@ -368,6 +368,25 @@ const EmployeeProfilePage = memo(() => {
     input.click()
   }, [id, fetchEmployeeDetails, rawEmp])
 
+  const handleActivateEmployee = useCallback(async () => {
+    if (!emp || isDeactivating) return
+
+    const confirmed = window.confirm(`Activate ${emp.fullName}? This will mark the employee as active.`)
+    if (!confirmed) return
+
+    setIsDeactivating(true)
+    try {
+      await employeeService.activateEmployee(rawEmp?.id)
+      await fetchEmployeeDetails()
+      alert('Employee activated successfully.')
+    } catch (err) {
+      console.error('Failed to activate employee:', err)
+      alert(`Failed to activate employee: ${err.message}`)
+    } finally {
+      setIsDeactivating(false)
+    }
+  }, [emp, rawEmp, fetchEmployeeDetails, isDeactivating])
+
   const handleDeactivateEmployee = useCallback(async () => {
     if (!emp || isDeactivating) return
 
@@ -510,18 +529,33 @@ const EmployeeProfilePage = memo(() => {
                 <button onClick={() => setShowEditModal(true)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
                   <Pencil className="h-4 w-4 text-indigo-500" /> Edit
                 </button>
-                <button
-                  onClick={handleDeactivateEmployee}
-                  disabled={isDeactivating || emp.status === 'terminated'}
-                  className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isDeactivating ? (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" />
-                  ) : (
-                    <UserMinus className="h-4 w-4" />
-                  )}
-                  {emp.status === 'terminated' ? 'Deactivated' : isDeactivating ? 'Deactivating...' : 'Deactivate'}
-                </button>
+                {['inactive', 'terminated'].includes((emp.status || '').toLowerCase()) ? (
+                  <button
+                    onClick={handleActivateEmployee}
+                    disabled={isDeactivating}
+                    className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {isDeactivating ? (
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+                    ) : (
+                      <UserCheck className="h-4 w-4" />
+                    )}
+                    {isDeactivating ? 'Activating...' : 'Activate'}
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleDeactivateEmployee}
+                    disabled={isDeactivating}
+                    className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {isDeactivating ? (
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" />
+                    ) : (
+                      <UserMinus className="h-4 w-4" />
+                    )}
+                    {isDeactivating ? 'Deactivating...' : 'Deactivate'}
+                  </button>
+                )}
               </div>
             )}
           </div>

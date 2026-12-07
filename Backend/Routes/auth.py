@@ -1,5 +1,5 @@
 from pymongo.errors import DuplicateKeyError
-from fastapi import APIRouter, Depends, HTTPException, status, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status, Request
 from fastapi.responses import JSONResponse
 from datetime import datetime, timedelta, timezone
 import logging
@@ -34,7 +34,7 @@ from Utility.auth_helpers import (
     verify_password,
     hash_token
 )
-from Utility.email_service import send_verification_email
+from Utility.email_service import send_verification_email, resolve_frontend_url_from_request
 from Utility.rate_limiter import limiter
 
 router = APIRouter()
@@ -53,7 +53,8 @@ logger = logging.getLogger(__name__)
 )
 @limiter.limit("100/hour")
 async def register_step1(
-    request: Request
+    request: Request,
+    background_tasks: BackgroundTasks
 ):
     """
     Step 1: Create account details (Lead generation)
@@ -144,11 +145,14 @@ async def register_step1(
                     )
                     verification_token = getattr(resend_reg, '_verification_token', None)
                     if verification_token:
-                        send_verification_email(
+                        req_frontend_url = resolve_frontend_url_from_request(request)
+                        background_tasks.add_task(
+                            send_verification_email,
                             to_email=existing_reg.email,
                             token=verification_token,
                             first_name=existing_reg.first_name,
-                            company_name=existing_reg.company_name
+                            company_name=existing_reg.company_name,
+                            frontend_url=req_frontend_url
                         )
                 except Exception as resend_err:
                     logger.warning(f"Auto-resend email failed for {existing_reg.email}: {resend_err}")
@@ -471,7 +475,8 @@ async def login_user(
 )
 @limiter.limit("100/hour")
 async def register_step2(
-    request: Request
+    request: Request,
+    background_tasks: BackgroundTasks
 ):
     """
     Step 2: Complete company details
@@ -599,18 +604,16 @@ async def register_step2(
             )
             await verification_token.insert()
         
-        # Send verification email NOW (after Step 2)
-        email_sent = send_verification_email(
+        # Send verification email in background (after Step 2)
+        req_frontend_url = resolve_frontend_url_from_request(request)
+        background_tasks.add_task(
+            send_verification_email,
             to_email=registration.email,
             token=plain_token,
             first_name=registration.first_name,
-            company_name=registration.company_name
+            company_name=registration.company_name,
+            frontend_url=req_frontend_url
         )
-        
-        if email_sent:
-            logger.info(f"Verification email sent successfully to {registration.email}")
-        else:
-            logger.error(f"Failed to send verification email to {registration.email}")
         
         return {
             "message": "Company details saved! Please check your email to verify and complete registration.",
@@ -811,7 +814,8 @@ async def verify_email(
 @limiter.limit("100/hour")
 async def resend_verification(
     request: Request,
-    resend_data: ResendVerificationRequest
+    resend_data: ResendVerificationRequest,
+    background_tasks: BackgroundTasks
 ):
     """
     Resend verification email to user.
@@ -833,20 +837,16 @@ async def resend_verification(
         verification_token = getattr(registration, '_verification_token', None)
         
         if verification_token:
-            email_sent = send_verification_email(
+            req_frontend_url = resolve_frontend_url_from_request(request)
+            background_tasks.add_task(
+                send_verification_email,
                 to_email=registration.email,
                 token=verification_token,
                 first_name=registration.first_name,
-                company_name=registration.company_name
+                company_name=registration.company_name,
+                frontend_url=req_frontend_url
             )
-            
-            if email_sent:
-                logger.info(
-                    f"Verification email resent to {registration.email} "
-                    f"with new token"
-                )
-            else:
-                logger.error(f"Failed to resend verification email to {registration.email}")
+            logger.info(f"Queued verification email resend for {registration.email}")
         
         return {
             "message": "Verification email resent. Please check your inbox.",
@@ -1218,9 +1218,11 @@ async def forgot_password(
         ip_address = extract_ip_address(request)
         
         # Request password reset
+        req_frontend_url = resolve_frontend_url_from_request(request)
         await AuthService.request_password_reset(
             email=forgot_data.email,
-            ip_address=ip_address
+            ip_address=ip_address,
+            frontend_url=req_frontend_url
         )
         
         return {

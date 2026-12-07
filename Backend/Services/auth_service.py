@@ -913,7 +913,8 @@ class AuthService:
             await token.save()    @staticmethod
     async def request_password_reset(
         email: str,
-        ip_address: Optional[str] = None
+        ip_address: Optional[str] = None,
+        frontend_url: Optional[str] = None
     ) -> bool:
         """
         Request password reset (always returns success to prevent enumeration)
@@ -965,7 +966,7 @@ class AuthService:
 
         try:
             from Utility.email_service import send_password_reset_email
-            await asyncio.to_thread(send_password_reset_email, user.email, plain_token, user.first_name or "User")
+            await asyncio.to_thread(send_password_reset_email, user.email, plain_token, user.first_name or "User", frontend_url)
         except Exception as email_error:
             logger.error(f"Failed to send password reset email to {user.email}: {email_error}", exc_info=True)
 

@@ -60,7 +60,7 @@ const SYSTEM_ROLE_OPTIONS = [
   { value: 'tenant_admin', label: 'Tenant Admin' },
 ]
 
-const ActionMenu = memo(({ emp, onView, onEdit, onConvertToEmployee, onManageRoles, onResetPassword, onDeactivate, canWrite }) => {
+const ActionMenu = memo(({ emp, onView, onEdit, onConvertToEmployee, onManageRoles, onResetPassword, onDeactivate, onActivate, canWrite }) => {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   
@@ -138,16 +138,27 @@ const ActionMenu = memo(({ emp, onView, onEdit, onConvertToEmployee, onManageRol
                     </button>
                   )}
                   
-                  <button 
-                    onClick={() => { 
-                      onDeactivate(emp)
-                      setOpen(false) 
-                    }} 
-                    disabled={(emp.status || '').toLowerCase() === 'terminated'}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <UserMinus className="h-4 w-4" /> Deactivate
-                  </button>
+                  {['inactive', 'terminated'].includes((emp.status || '').toLowerCase()) ? (
+                    <button
+                      onClick={() => {
+                        onActivate(emp)
+                        setOpen(false)
+                      }}
+                      className="flex w-full items-center gap-2 px-4 py-2 text-sm text-emerald-600 hover:bg-emerald-50"
+                    >
+                      <UserCheck className="h-4 w-4" /> Activate
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        onDeactivate(emp)
+                        setOpen(false)
+                      }}
+                      className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+                    >
+                      <UserMinus className="h-4 w-4" /> Deactivate
+                    </button>
+                  )}
                 </>
               )}
             </motion.div>
@@ -789,7 +800,8 @@ const EmployeesPage = memo(() => {
   }, [])
 
   const handleDeactivateEmployee = useCallback(async (emp) => {
-    if (emp.status === 'terminated') return
+    const statusLower = (emp.status || '').toLowerCase()
+    if (statusLower === 'inactive' || statusLower === 'terminated') return
     if (!confirm(`Deactivate ${emp.fullName}? This will mark the employee as terminated.`)) return
     setIsDeactivatingEmployee(true)
     try {
@@ -800,6 +812,24 @@ const EmployeesPage = memo(() => {
     } catch (err) {
       console.error('Failed to deactivate employee:', err)
       alert(err.message || 'Failed to deactivate employee')
+    } finally {
+      setIsDeactivatingEmployee(false)
+    }
+  }, [fetchEmployees, refreshProfile])
+
+  const handleActivateEmployee = useCallback(async (emp) => {
+    const statusLower = (emp.status || '').toLowerCase()
+    if (statusLower !== 'inactive' && statusLower !== 'terminated') return
+    if (!confirm(`Activate ${emp.fullName}? This will mark the employee as active.`)) return
+    setIsDeactivatingEmployee(true)
+    try {
+      await employeeService.activateEmployee(emp.id)
+      alert(`${emp.fullName} activated successfully.`)
+      await fetchEmployees()
+      refreshProfile()
+    } catch (err) {
+      console.error('Failed to activate employee:', err)
+      alert(err.message || 'Failed to activate employee')
     } finally {
       setIsDeactivatingEmployee(false)
     }
@@ -1168,6 +1198,7 @@ const EmployeesPage = memo(() => {
                             onManageRoles={handleManageRoles}
                             onResetPassword={handleResetPassword}
                             onDeactivate={handleDeactivateEmployee}
+                            onActivate={handleActivateEmployee}
                             canWrite={canWriteEmployees}
                           />
                         </div>

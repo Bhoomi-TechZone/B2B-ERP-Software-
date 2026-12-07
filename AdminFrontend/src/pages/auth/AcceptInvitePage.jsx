@@ -52,6 +52,11 @@ export default function AcceptInvitePage() {
     if (!token) { setTokenError('Invalid or missing invitation token.'); setValidating(false); return }
     invitationService.validate(token)
       .then(data => {
+        if (!data?.valid) {
+          setTokenError(data?.message || 'Invalid or expired invitation.')
+          setValidating(false)
+          return
+        }
         setInviteData(data)
         setPreferredName(`${data.first_name || ''} ${data.last_name || ''}`.trim())
         setValidating(false)
